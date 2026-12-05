@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liga Financeira Facamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: sóbria e confiante, como um relatório de research bem diagramado, mas feita por e para alunos.
+IDEA: as barras do logo viram um gráfico de colunas subindo, a "planta" da Liga.
+PICTURE: o logo redesenhado em vetor, grande, sobre o verde-petróleo, com uma linha de tendência verde-lima.
+COLOUR and TYPE: verde-petróleo #154C4D domina, verde-lima #7CB33B como destaque, branco. Sora nos títulos, Manrope no texto.
+LAYOUT: cabeçalho fixo, hero em faixa cheia, seções em sequência (Início, Membros, O que fazemos, Calendário, Contato), rodapé.
+*/
+:root{
+  color-scheme:light dark;
+  --petroleo:#154C4D;--lima:#7CB33B;--branco:#FFFFFF;
+  --bg:light-dark(#ffffff,#0c2b2c);
+  --bg2:light-dark(#eef4f1,#113a3b);
+  --ink:light-dark(#10302f,#e8f1ee);
+  --muted:light-dark(#4b6b69,#a9c3bf);
+  --line:light-dark(#d5e3de,#24585a);
+  --card:light-dark(#ffffff,#123f40);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px);color:light-dark(var(--petroleo),#fff)}
+h3{font-size:19px}
+h1.t{font-size:clamp(34px,5vw,52px);color:light-dark(var(--petroleo),#fff)}
+.contato h1.t{color:#fff}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--muted);max-width:62ch;margin-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--lima);margin-bottom:10px}
+.exemplo{font-size:13px;color:var(--muted);margin-top:18px;font-style:italic}
+
+/* Cabeçalho */
+header{position:sticky;top:0;z-index:10;background:var(--petroleo);color:#fff;border-bottom:1px solid #ffffff1a}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora;font-weight:600;font-size:16px;white-space:nowrap}
+.brand svg{width:34px;height:34px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;opacity:.85}
+.links a:hover,.links a.on{opacity:1;background:#ffffff14}
+.links a.on{box-shadow:inset 0 -2px 0 var(--lima)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+
+/* Hero */
+.hero{background:var(--petroleo);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,620px)}
+.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em}
+.hero h1 span{display:block;color:var(--lima)}
+.hero p{font-size:18px;color:#d6e6e2;max-width:52ch;margin-top:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:var(--lima);color:#0e2e2e}
+.btn.s{border:1.5px solid #ffffff55;color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.art{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.art svg{width:100%;height:100%;overflow:visible}
+.bar{transform-origin:50% 100%;transform-box:fill-box;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}
+.bar:nth-child(2){animation-delay:.08s}.bar:nth-child(3){animation-delay:.16s}.bar:nth-child(4){animation-delay:.24s}.bar:nth-child(5){animation-delay:.32s}
+@keyframes sobe{from{transform:scaleY(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}}
+
+/* Início / história */
+.historia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.historia .texto p+p{margin-top:14px}
+.linha{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.linha li{position:relative;padding:0 0 26px 26px}
+.linha li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 4px var(--bg)}
+.linha b{font-family:Sora;font-size:15px;color:light-dark(var(--petroleo),var(--lima));display:block}
+.linha span{color:var(--muted);font-size:15px}
+
+/* Início: missão, valores e objetivos */
+.missao{background:var(--petroleo);color:#fff;border-radius:20px;padding:clamp(26px,4vw,44px);margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.missao svg{width:56px;height:56px}
+.missao .tag{margin:0 0 6px}
+.missao p{font:600 clamp(20px,2.4vw,26px)/1.35 Sora,sans-serif}
+.bloco{margin-top:44px}
+.bloco>h3{font-size:22px;margin-bottom:16px;color:light-dark(var(--petroleo),#fff)}
+.valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.valor{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.valor b{font:600 17px Sora,sans-serif;display:block}
+.valor p{color:var(--muted);font-size:15px;margin-top:6px}
+.objetivos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 28px}
+.objetivos li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.objetivos svg{width:24px;height:24px;margin-top:2px}
+.objetivos b{display:block}
+.objetivos span{color:var(--muted);font-size:15px}
+
+/* Início: planos para os membros (jornada) */
+.jornada{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.jornada::before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:linear-gradient(90deg,var(--petroleo),var(--lima))}
+.etapa{position:relative}
+.marco{width:44px;height:44px;border-radius:50%;background:var(--lima);color:#0e2e2e;display:grid;place-items:center;font:700 16px Sora,sans-serif;box-shadow:0 0 0 6px var(--bg);position:relative}
+.etapa .quando{font-size:13px;font-weight:700;color:var(--lima);margin-top:16px}
+.etapa h3{margin-top:4px}
+.etapa ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.etapa li+li{margin-top:4px}
+.beneficios{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.beneficios span{font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+@media(max-width:860px){
+  .jornada{grid-template-columns:1fr;gap:0;padding-left:0}
+  .jornada::before{left:21px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--petroleo),var(--lima))}
+  .etapa{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px;padding-bottom:28px}
+  .etapa>*:not(.marco){grid-column:2}
+  .etapa .quando{margin-top:10px;grid-row:1}
+  .marco{grid-row:1/span 3}
+}
+@media(max-width:600px){.missao{grid-template-columns:1fr}}
+
+/* Membros */
+.alt{background:var(--bg2)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.filtros button{font:600 14px Manrope,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.membro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;gap:14px;align-items:center}
+.av{flex:none;width:52px;height:52px;border-radius:12px;background:var(--petroleo);color:var(--lima);display:grid;place-items:center;font:700 18px Sora,sans-serif}
+.membro h3{font-size:16px}
+.membro p{font-size:14px;color:var(--muted);line-height:1.4;margin-top:3px}
+.membro .area-tag{font-size:12px;font-weight:700;color:var(--lima);margin-top:4px}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.av{overflow:hidden}
+.av svg{width:62%;height:62%;opacity:.9;margin-top:18%}
+.membro .in{margin:0 0 0 auto;align-self:center;background:var(--bg2);color:var(--ink);width:36px;height:36px;flex:none}
+.membro .in:hover{background:var(--lima);color:#0e2e2e}
+.sub{margin-top:8px}
+/* Alta gestão: cartões grandes */
+.alta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:34px}
+.lider{background:var(--petroleo);color:#fff;border-radius:20px;padding:30px 26px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.lider .av{width:112px;height:112px;border-radius:50%;font-size:34px;background:#ffffff14;border:3px solid var(--lima)}
+.lider .cargo{font-size:13px;font-weight:700;color:var(--lima);margin-top:18px}
+.lider h3{font-size:22px;margin-top:4px}
+.lider p{color:#cfe2dd;font-size:14px;margin-top:6px}
+.in{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;margin-top:14px;background:#ffffff14;color:#fff}
+.in:hover{background:var(--lima);color:#0e2e2e}
+.in svg{width:18px;height:18px}
+/* Gestão: diretores por área */
+.diretores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:34px}
+.diretor{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--lima);border-radius:14px;padding:22px}
+.diretor .av{width:64px;height:64px;border-radius:50%;font-size:20px}
+.diretor .d-area{font-size:13px;font-weight:700;color:light-dark(#4f7d1f,var(--lima));margin-top:16px}
+.diretor h3{font-size:17px;margin-top:2px}
+.diretor p{font-size:14px;color:var(--muted);margin-top:4px}
+.diretor .in{background:var(--bg2);color:var(--ink);width:36px;height:36px}
+
+/* O que fazemos */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}
+.area{border-top:3px solid var(--petroleo);padding-top:18px}
+:root[data-theme=dark] .area{border-color:var(--lima)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .area{border-color:var(--lima)}}
+.area svg{width:34px;height:34px;margin-bottom:12px}
+.area p{color:var(--muted);font-size:15px;margin-top:8px}
+.projetos{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.proj{background:var(--petroleo);color:#fff;border-radius:16px;padding:26px}
+.proj .tag{margin-bottom:6px}
+.proj p{color:#d2e4df;font-size:15px;margin-top:8px}
+/* Resumo: 3 frentes */
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:p}
+.pilar{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.pilar .num{width:48px;height:48px;border-radius:12px;background:var(--petroleo);color:var(--lima);display:grid;place-items:center;font:700 20px Sora,sans-serif}
+.pilar h3{font-size:21px;margin-top:18px}
+.pilar p{color:var(--muted);font-size:15px;margin-top:8px;flex:1}
+.pilar button{margin-top:18px;align-self:flex-start;font:700 14px Manrope,sans-serif;color:light-dark(var(--petroleo),var(--lima));background:none;border:0;padding:10px 0;cursor:pointer}
+.pilar button:hover{text-decoration:underline}
+.pilar:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50px;width:12px;height:12px;border-top:3px solid var(--lima);border-right:3px solid var(--lima);transform:rotate(45deg)}
+/* Aulas */
+.topicos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:32px}
+.topico{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lima);border-radius:12px;padding:18px 20px}
+.topico b{font:600 16px Sora,sans-serif;display:block}
+.topico p{color:var(--muted);font-size:14px;margin-top:6px}
+.projetos{margin-top:32px}
+.proj .passo{font:700 13px Manrope,sans-serif;color:var(--lima)}
+/* Visitas e vídeos */
+.visitas{background:var(--petroleo);color:#fff}
+.visitas h2,.visitas .bloco>h3{color:#fff}
+.visitas .lead{color:#cfe2dd}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:clamp(16px,3vw,32px);margin-top:34px}
+.video .tela{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0d3536;border:1px solid #ffffff22;display:grid;place-items:center}
+.video video{width:100%;height:100%;object-fit:cover;display:block}
+.video .play{width:64px;height:64px;border-radius:50%;background:var(--lima);display:grid;place-items:center;color:#0e2e2e}
+.video .play svg{width:40%;height:40%;margin-left:8%}
+.video .vazio{position:absolute;bottom:18px;line-height:1.4;left:0;right:0;text-align:center;font-size:13px;color:#a9c6c0}
+.video a.tela{text-decoration:none}
+.video video{cursor:pointer}
+.som{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:#000000a0;color:#fff;display:grid;place-items:center;cursor:pointer}
+.som:hover{background:var(--lima);color:#0e2e2e}
+.som svg{width:22px;height:22px}
+.video h3{font-size:17px;margin-top:12px}
+.video p{color:#cfe2dd;font-size:14px;margin-top:2px}
+.lista-visitas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.visita{background:#ffffff0f;border:1px solid #ffffff22;border-radius:12px;padding:16px 18px}
+.visita b{display:block;font:600 16px Sora,sans-serif}
+.visita span{color:#cfe2dd;font-size:14px}
+@media(max-width:860px){.pilares{grid-template-columns:1fr}.pilar::after{display:none}}
+@media(max-width:700px){.videos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;padding-bottom:8px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}.video{flex:0 0 68%;scroll-snap-align:center}}
+
+/* Morning Call */
+.mc-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:start}
+.fontes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fontes span{font:600 14px Sora,sans-serif;padding:10px 16px;border-radius:10px;background:var(--petroleo);color:#fff}
+.mc-conteudo{list-style:none;margin:0;padding:24px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;counter-reset:c}
+.mc-conteudo li{counter-increment:c;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mc-conteudo li:last-child{border:0}
+.mc-conteudo li::before{content:counter(c);grid-row:1/span 2;width:32px;height:32px;border-radius:8px;background:var(--lima);color:#0e2e2e;display:grid;place-items:center;font:700 15px Sora,sans-serif}
+.mc-conteudo b{font:600 16px Sora,sans-serif}
+.mc-conteudo span{color:var(--muted);font-size:14px}
+.acervo-filtro{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:28px 0 18px}
+.acervo-filtro label{font-weight:700;font-size:15px}
+.acervo-filtro select{font:500 16px Manrope,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.acervo-filtro span{color:var(--muted);font-size:14px}
+.acervo-mes{font:600 15px Sora,sans-serif;color:var(--muted);margin:22px 0 10px}
+.arquivos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.arq{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit}
+a.arq:hover{border-color:var(--lima)}
+.arq .ico{width:44px;height:52px;border-radius:6px;background:var(--petroleo);color:var(--lima);display:grid;place-items:end center;padding-bottom:8px;font:700 11px Sora,sans-serif}
+.arq b{display:block;font:600 16px Sora,sans-serif}
+.arq span{color:var(--muted);font-size:13px}
+.arq .abrir{font-size:13px;font-weight:700;color:light-dark(#4f7d1f,var(--lima));white-space:nowrap}
+.arq.sem{opacity:.6}
+.arq span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vazio-acervo{padding:28px;border:2px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+@media(max-width:860px){.mc-intro{grid-template-columns:1fr}}
+
+/* Calendário */
+.cal{margin-top:30px;display:grid;gap:12px}
+.mes{font:600 15px Sora,sans-serif;color:var(--muted);margin:18px 0 2px}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.dia{font:700 30px/1 Sora,sans-serif;color:light-dark(var(--petroleo),var(--lima))}
+.dia small{display:block;font:500 13px Manrope,sans-serif;color:var(--muted);margin-top:4px}
+.ev h3{font-size:17px}
+.ev p{font-size:14px;color:var(--muted);margin-top:2px}
+.tipo{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:light-dark(#e6f2dc,#1d4a2c);color:light-dark(#3d6a14,#b6e08a);white-space:nowrap}
+.ev.passou{opacity:.55}
+.ev.prox{border:2px solid var(--lima)}
+.ev.prox .tipo::after{content:" · próximo"}
+
+/* Contato */
+.contato{background:var(--petroleo);color:#fff}
+.contato h2{color:#fff}
+.contato .lead{color:#cfe2dd}
+.gestores{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+.gestor{background:#ffffff0f;border:1px solid #ffffff22;border-radius:14px;padding:22px}
+.gestor p{color:#cfe2dd;font-size:14px}
+.gestor .mail{display:block;margin-top:12px;color:var(--lima);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+.redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+main{min-height:calc(100vh - 140px)}
+.alt{background:var(--bg2)}
+footer{background:#0f3a3b;color:#a9c6c0;font-size:14px;padding:36px max(5vw,16px) 24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer .topo{padding-bottom:26px;margin-bottom:20px;border-bottom:1px solid #ffffff1a}
+footer .brand{color:#fff}
+.siga{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.siga b{font:600 16px Sora,sans-serif;color:#fff}
+.icones{display:flex;gap:12px}
+.icones a{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff26;color:#fff;transition:background .2s,color .2s,transform .2s}
+.icones a:hover{background:var(--lima);border-color:var(--lima);color:#0e2e2e;transform:translateY(-2px)}
+.icones svg{width:24px;height:24px}
+
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:28px;padding-block:8px}
+  .art{max-width:280px;order:-1}
+  .historia{grid-template-columns:1fr}
+  .brand b{display:none}
+}
+@media(max-width:600px){
+  .nav{flex-wrap:wrap;gap:6px}
+  .links{margin-left:0;width:100%}
+  .links a{padding:8px 10px;font-size:14px}
+  .ev{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .ev .tipo{grid-column:2;justify-self:start}
+  .dia{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Logo da Liga redesenhado em vetor (440 x 440) -->
+    <g id="logo">
+      <polygon class="bar" fill="currentColor" points="75,183 128,130 128,322 75,268"/>
+      <polygon class="bar" fill="currentColor" points="140,118 215,44 215,407 140,332"/>
+      <polygon class="bar" fill="currentColor" points="228,228 300,228 300,333 228,405"/>
+      <polygon class="bar" fill="currentColor" points="313,228 366,228 366,258 313,311"/>
+      <polygon class="bar" fill="#7CB33B" points="233,92 352,92 352,211"/>
+    </g>
+  </defs>
+</svg>
+
+<header>
+  <nav class="nav" aria-label="Seções">
+    <a class="brand" href="#inicio">
+      <svg viewBox="40 30 360 390" style="color:#fff"><use href="#logo"/></svg>
+      <b>Liga Financeira Facamp</b>
+    </a>
+    <div class="links">
+      <a href="#inicio">Início</a>
+      <a href="#membros">Membros</a>
+      <a href="#atuacao">O que fazemos</a>
+      <a href="#morning-call">Morning Call</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero band" data-page="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Liga Financeira <span>Facamp</span></h1>
+      <p>A entidade estudantil da FACAMP para quem quer viver o mercado financeiro na prática: análise de empresas, teses de investimento, modelagem e macroeconomia, construídas por alunos para alunos.</p>
+      <div class="ctas">
+        <a class="btn p" href="#atuacao">Conheça nossos projetos</a>
+        <a class="btn s" href="#calendario">Ver o calendário</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="40 30 360 390" style="color:#e9f3ef" role="img" aria-label="Logo da Liga Financeira Facamp">
+        <use href="#logo"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-page="inicio">
+  <div class="wrap historia">
+    <div class="texto">
+      <div class="tag">Nossa história</div>
+      <h2>De um grupo de estudos a uma liga que forma analistas</h2>
+      <p class="lead">A Liga Financeira Facamp nasceu da vontade de alunos de levar o mercado financeiro para além da sala de aula.</p>
+      <p style="margin-top:18px">Hoje, reunimos estudantes interessados em renda variável, valuation, modelagem e macroeconomia. Os membros aprendem em aulas internas, aplicam o conteúdo em análises de empresas reais e apresentam suas próprias teses de investimento.</p>
+      <p>Nosso compromisso é preparar cada integrante, do primeiro semestre ao último, para os processos seletivos e para o dia a dia do mercado.</p>
+      <p class="exemplo">Texto provisório: substitua pela história real da Liga.</p>
+    </div>
+    <ol class="linha" aria-label="Linha do tempo">
+      <li><b>Ano de fundação</b><span>Fundação da Liga por um grupo de alunos de Economia.</span></li>
+      <li><b>Primeiro projeto</b><span>Primeira análise de empresa apresentada pelos membros.</span></li>
+      <li><b>Estruturação das áreas</b><span>Criação das diretorias e do programa de capacitação interna.</span></li>
+      <li><b>Hoje</b><span>Liga ativa, com aulas, teses e processo seletivo recorrente.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Início, parte 3: Missão, valores e objetivos (conteúdo vem do bloco de dados no fim do arquivo) -->
+<section class="band alt" data-page="inicio" id="sec-missao">
+  <div class="wrap">
+    <div class="tag">Quem somos</div>
+    <h2>Missão, valores e objetivos</h2>
+    <p class="lead" id="missao-intro"></p>
+    <div class="missao">
+      <svg viewBox="40 30 360 390" style="color:#e9f3ef" aria-hidden="true"><use href="#logo"/></svg>
+      <div><div class="tag">Nossa missão</div><p id="missao-texto"></p></div>
+    </div>
+    <div class="bloco"><h3>Nossos valores</h3><div class="valores" id="valores"></div></div>
+    <div class="bloco"><h3>Nossos objetivos</h3><ul class="objetivos" id="objetivos"></ul></div>
+  </div>
+</section>
+
+<!-- Início, parte 4: Planos para os membros -->
+<section class="band" data-page="inicio" id="sec-planos">
+  <div class="wrap">
+    <div class="tag">Para quem entra na Liga</div>
+    <h2>Quais são os nossos planos para os membros?</h2>
+    <p class="lead" id="planos-intro"></p>
+    <ol class="jornada" id="jornada"></ol>
+    <div class="bloco"><h3>O que o membro leva da Liga</h3><div class="beneficios" id="beneficios"></div></div>
+  </div>
+</section>
+
+<!-- Membros, parte 1: Alta Gestão -->
+<section class="band" data-page="membros">
+  <div class="wrap">
+    <div class="tag">Quem faz a Liga</div>
+    <h1 class="t">Membros</h1>
+    <h2 class="sub" style="font-size:clamp(24px,3vw,30px)">Alta Gestão</h2>
+    <p class="lead">Presidência, vice-presidência e secretaria-geral: quem conduz a Liga e responde por ela.</p>
+    <div class="alta" id="alta"></div>
+  </div>
+</section>
+
+<!-- Membros, parte 2: Gestão (diretores de cada área) -->
+<section class="band alt" data-page="membros">
+  <div class="wrap">
+    <div class="tag">Diretorias</div>
+    <h2>Gestão</h2>
+    <p class="lead">Os diretores de cada área, responsáveis pelas aulas, pelos projetos e pela formação dos analistas.</p>
+    <div class="diretores" id="diretores"></div>
+  </div>
+</section>
+
+<!-- Membros, parte 3: Analistas e membros -->
+<section class="band" data-page="membros">
+  <div class="wrap">
+    <div class="tag">Equipe</div>
+    <h2>Analistas e membros</h2>
+    <p class="lead">Quem faz os projetos acontecerem em cada área. Filtre por área para encontrar quem procura.</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por área"></div>
+    <div class="grid" id="lista"></div>
+    <p class="exemplo">Nomes provisórios: me envie a lista com nome, cargo e área de cada pessoa.</p>
+  </div>
+</section>
+
+<!-- O que fazemos, parte 1: resumo -->
+<section class="band" data-page="atuacao">
+  <div class="wrap">
+    <div class="tag">Como a Liga funciona</div>
+    <h1 class="t">O que nós fazemos?</h1>
+    <p class="lead">A formação na Liga segue três frentes que se complementam: primeiro a teoria, depois a prática e, por fim, o contato direto com o mercado.</p>
+    <div class="pilares" id="pilares"></div>
+  </div>
+</section>
+
+<!-- O que fazemos, parte 2: Aulas teóricas -->
+<section class="band alt" data-page="atuacao" id="sec-aulas">
+  <div class="wrap">
+    <div class="tag">Frente 1 · Teoria</div>
+    <h2>Aulas teóricas</h2>
+    <p class="lead">Aulas dentro da faculdade com o objetivo de preparar os membros com o conhecimento teórico do mercado financeiro.</p>
+    <div class="topicos" id="aulas"></div>
+  </div>
+</section>
+
+<!-- O que fazemos, parte 3: Projetos práticos -->
+<section class="band" data-page="atuacao" id="sec-projetos">
+  <div class="wrap">
+    <div class="tag">Frente 2 · Prática</div>
+    <h2>Projetos práticos</h2>
+    <p class="lead">Projetos que utilizam, na sua execução, o conhecimento desenvolvido nas aulas teóricas.</p>
+    <div class="projetos" id="projetos"></div>
+  </div>
+</section>
+
+<!-- O que fazemos, parte 4: Visitas externas (com vídeos) -->
+<section class="band visitas" data-page="atuacao" id="sec-visitas">
+  <div class="wrap">
+    <div class="tag">Frente 3 · Mercado</div>
+    <h2>Visitas externas</h2>
+    <p class="lead">Visitas a empresas do mercado financeiro, fora da faculdade, com o objetivo de conhecer de perto as características do mercado.</p>
+    <div class="videos" id="videos"></div>
+    <div class="bloco"><h3>Visitas realizadas</h3><div class="lista-visitas" id="lista-visitas"></div></div>
+  </div>
+</section>
+
+<!-- Morning Call, parte 1: introdução -->
+<section class="band" data-page="morning-call">
+  <div class="wrap mc-intro">
+    <div>
+      <div class="tag">Resumo diário do mercado</div>
+      <h1 class="t">Morning Call</h1>
+      <p class="lead">O Morning Call da Liga é um resumo diário do que aconteceu no mercado, feito a partir das fontes usadas no nosso plug-in: os Morning Calls das principais casas de análise do país.</p>
+      <p style="margin-top:14px">Em vez de ler vários relatórios, o membro encontra em um só arquivo o que cada casa destacou, o que elas têm em comum e onde discordam.</p>
+      <div class="fontes" id="mc-fontes"></div>
+    </div>
+    <ol class="mc-conteudo" aria-label="O que tem em cada edição">
+      <li><b>Resumo por casa</b><span>Os principais pontos de cada fonte, separados.</span></li>
+      <li><b>Síntese do dia</b><span>Os fatos que movem o mercado, em poucas linhas.</span></li>
+      <li><b>Consenso</b><span>Onde as casas concordam.</span></li>
+      <li><b>Divergências</b><span>Onde as visões se separam, e por quê.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Morning Call, parte 2: acervo de edições -->
+<section class="band alt" data-page="morning-call">
+  <div class="wrap">
+    <div class="tag">Edições anteriores</div>
+    <h2>Acervo</h2>
+    <p class="lead">Todas as edições, da mais recente para a mais antiga. Clique para abrir o arquivo.</p>
+    <div class="acervo-filtro">
+      <label for="mc-mes">Mês</label>
+      <select id="mc-mes"></select>
+      <span id="mc-total"></span>
+    </div>
+    <div id="acervo"></div>
+  </div>
+</section>
+
+<section class="band" data-page="calendario">
+  <div class="wrap">
+    <div class="tag">Agenda dos membros</div>
+    <h1 class="t">Calendário</h1>
+    <p class="lead">Aulas, reuniões, apresentações e prazos da Liga. Eventos já realizados aparecem esmaecidos e o próximo fica destacado.</p>
+    <div class="cal" id="cal"></div>
+    <p class="exemplo">Eventos de exemplo: me passe as datas reais para preencher.</p>
+  </div>
+</section>
+
+<section class="band contato" data-page="contato">
+  <div class="wrap">
+    <div class="tag">Fale com a gente</div>
+    <h1 class="t">Contato</h1>
+    <p class="lead">Dúvidas sobre a Liga, o processo seletivo ou parcerias? Fale direto com um dos nossos gestores.</p>
+    <div class="gestores" id="gestores"></div>
+    <div class="redes">
+      <a class="btn p" id="btn-instagram" href="#" target="_blank" rel="noopener">Instagram da Liga</a>
+      <a class="btn s" id="btn-linkedin" href="#" target="_blank" rel="noopener">LinkedIn da Liga</a>
+    </div>
+    <p class="exemplo" style="color:#a9c6c0">Contatos provisórios: me envie os e-mails e links reais.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap topo">
+    <a class="brand" href="#inicio">
+      <svg viewBox="40 30 360 390" style="color:#fff"><use href="#logo"/></svg>
+      Liga Financeira Facamp
+    </a>
+    <div class="siga">
+      <b>Siga nossas redes sociais</b>
+      <div class="icones">
+        <a id="link-instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram da Liga Financeira Facamp" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
+        <a id="link-linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn da Liga Financeira Facamp" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.84h-4z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <span>© <span id="ano"></span> Liga Financeira Facamp</span>
+    <span>Entidade estudantil da FACAMP · Campinas, SP</span>
+  </div>
+</footer>
+
+<script>
+{
+/* ========= DADOS DO SITE: edite aqui ========= */
+/* --- Membros ---
+   Todos os cartões têm o mesmo espaço para FOTO e LINKEDIN:
+     foto:     "fotos/nome-sobrenome.jpg"   (arquivo dentro da pasta fotos/, de preferência quadrado)
+     linkedin: "https://www.linkedin.com/in/perfil/"
+   Deixe "" (vazio) enquanto não tiver: aparece um ícone de pessoa no lugar da foto
+   e o botão do LinkedIn simplesmente não aparece. */
+const altaGestao = [
+  {nome:"Nome do Presidente", cargo:"Presidente",       curso:"Curso · semestre", linkedin:"", foto:""},
+  {nome:"Nome do Vice",       cargo:"Vice-Presidente",  curso:"Curso · semestre", linkedin:"", foto:""},
+  {nome:"Victor",             cargo:"Secretário-Geral", curso:"Economia",         linkedin:"https://www.linkedin.com/in/victor-crosgnac-usberti-97559937a/", foto:"fotos/victor.jpg"}
+];
+const gestao = [
+  {nome:"Victor",          area:"Renda Variável",             cargo:"Diretor de Renda Variável", curso:"Economia",         linkedin:"https://www.linkedin.com/in/victor-crosgnac-usberti-97559937a/", foto:"fotos/victor.jpg"},
+  {nome:"Nome do Diretor", area:"Commodities e Agronegócio",  cargo:"Diretor de Commodities e Agronegócio", curso:"Curso · semestre", linkedin:"", foto:""},
+  {nome:"Nome do Diretor", area:"Ciclo Básico",               cargo:"Diretor do Ciclo Básico", curso:"Curso · semestre", linkedin:"", foto:""},
+  {nome:"Nome do Diretor", area:"Research",                   cargo:"Diretor de Research", curso:"Curso · semestre", linkedin:"", foto:""},
+  {nome:"Nome do Diretor", area:"Jurídico",                   cargo:"Diretor Jurídico", curso:"Curso · semestre", linkedin:"", foto:""}
+];
+const equipe = [  /* cargo: "Analista" ou "Membro" */
+  {nome:"Analista Exemplo", cargo:"Analista", area:"Renda Variável", linkedin:"", foto:""},
+  {nome:"Analista Exemplo", cargo:"Analista", area:"Renda Variável", linkedin:"", foto:""},
+  {nome:"Analista Exemplo", cargo:"Analista", area:"Commodities e Agronegócio", linkedin:"", foto:""},
+  {nome:"Analista Exemplo", cargo:"Analista", area:"Research", linkedin:"", foto:""},
+  {nome:"Analista Exemplo", cargo:"Analista", area:"Jurídico", linkedin:"", foto:""},
+  {nome:"Membro Exemplo",   cargo:"Membro",   area:"Ciclo Básico", linkedin:"", foto:""},
+  {nome:"Membro Exemplo",   cargo:"Membro",   area:"Ciclo Básico", linkedin:"", foto:""},
+  {nome:"Membro Exemplo",   cargo:"Membro",   area:"Ciclo Básico", linkedin:"", foto:""}
+];
+
+/* --- O que fazemos --- */
+const pilares = [
+  {nome:"Aulas teóricas",      alvo:"sec-aulas",    txt:"Aulas dentro da faculdade para preparar os membros com o conhecimento teórico do mercado financeiro."},
+  {nome:"Projetos práticos",   alvo:"sec-projetos", txt:"Projetos que colocam em prática o conhecimento desenvolvido nas aulas teóricas."},
+  {nome:"Visitas externas",    alvo:"sec-visitas",  txt:"Visitas a empresas do mercado financeiro para conhecer de perto como o mercado funciona."}
+];
+const aulas = [
+  {nome:"Análise fundamentalista", txt:"Leitura de demonstrativos financeiros e dos fundamentos que determinam o valor de uma empresa."},
+  {nome:"Renda fixa",              txt:"Títulos públicos e privados, taxas, curva de juros e precificação."},
+  {nome:"Renda variável",          txt:"Funcionamento da bolsa, ações, múltiplos e estratégias de investimento."},
+  {nome:"Macroeconomia",           txt:"Juros, inflação, câmbio, política monetária e fiscal, e seus efeitos sobre os ativos."},
+  {nome:"Indicadores econômicos",  txt:"PIB, IPCA, Selic, desemprego e como interpretá-los para tomar decisões."}
+];
+const projetos = [
+  {nome:"Valuation de uma empresa/ação", txt:"Avaliação completa de uma empresa por fluxo de caixa descontado e múltiplos."},
+  {nome:"Cálculo do preço teto",         txt:"Definição do preço máximo a pagar por uma ação a partir de seus fundamentos."},
+  {nome:"Equity research",               txt:"Relatório de análise de uma empresa, com tese, riscos e recomendação."},
+  {nome:"Estruturação de carteira",      txt:"Montagem de uma carteira de investimentos com critérios de alocação e risco."},
+  {nome:"Cases práticos",                txt:"Resolução de problemas reais do mercado, apresentados para a Liga."}
+];
+/* Vídeos das visitas: 3 espaços verticais no formato de Reels (9:16).
+   arquivo: "videos/nome.mp4" (vídeo vertical salvo junto com o site)  OU  link: "https://www.instagram.com/reel/..." (abre em nova aba).
+   Deixe os dois vazios para mostrar o espaço reservado. */
+const videos = [
+  {titulo:"Bank of America", sub:"6 de novembro de 2026", arquivo:"videos/visita-1.mp4", capa:"videos/visita-1.jpg", link:""},
+  {titulo:"XP Inc", sub:"27 de outubro de 2026", arquivo:"videos/visita-2.mp4", capa:"videos/visita-2.jpg", link:""},
+  {titulo:"Marex", sub:"24 de agosto de 2026", arquivo:"videos/visita-3.mp4", capa:"videos/visita-3.jpg", link:""}
+];
+const visitas = [
+  {empresa:"Bank of America", quando:"6 de novembro de 2026"},
+  {empresa:"XP Inc",          quando:"27 de outubro de 2026"},
+  {empresa:"Marex",           quando:"24 de agosto de 2026"}
+];
+
+/* --- Morning Call ---
+   fontes: casas usadas no plug-in /morning-call.
+   O acervo NÃO fica aqui: ele é lido do arquivo morning-calls/acervo.json, que o plug-in
+   atualiza sozinho a cada edição (data, manchete e caminho do PDF). */
+const mcFontes = ["XP Investimentos", "Itaú BBA", "Genial Investimentos"];
+
+const eventos = [ /* data no formato AAAA-MM-DD */
+  {data:"2026-11-18", nome:"Aula: Introdução ao valuation",    local:"Sala a definir · 19h",     tipo:"Aula"},
+  {data:"2026-12-02", nome:"Reunião geral de membros",         local:"Online · 20h",             tipo:"Reunião"},
+  {data:"2026-12-09", nome:"Apresentação de teses do semestre", local:"Auditório · 19h",         tipo:"Projeto"},
+  {data:"2026-12-16", nome:"Encerramento do semestre",         local:"A definir",                tipo:"Evento"},
+  {data:"2027-02-24", nome:"Abertura do processo seletivo",    local:"Inscrições online",        tipo:"Processo seletivo"},
+  {data:"2027-03-10", nome:"Aula: Demonstrativos financeiros", local:"Sala a definir · 19h",     tipo:"Aula"}
+];
+
+/* --- Início: Missão, valores e objetivos --- */
+const missao = {
+  intro: "Escreva aqui uma frase curta apresentando esta parte.",
+  texto: "Escreva aqui a missão da Liga em uma ou duas frases."
+};
+const valores = [  /* recomendado: 3 a 5 valores */
+  {nome:"Valor 1", txt:"Descreva o valor em uma frase."},
+  {nome:"Valor 2", txt:"Descreva o valor em uma frase."},
+  {nome:"Valor 3", txt:"Descreva o valor em uma frase."},
+  {nome:"Valor 4", txt:"Descreva o valor em uma frase."}
+];
+const objetivos = [  /* recomendado: 4 a 6 objetivos */
+  {nome:"Objetivo 1", txt:"O que a Liga quer alcançar."},
+  {nome:"Objetivo 2", txt:"O que a Liga quer alcançar."},
+  {nome:"Objetivo 3", txt:"O que a Liga quer alcançar."},
+  {nome:"Objetivo 4", txt:"O que a Liga quer alcançar."}
+];
+
+/* --- Início: Planos para os membros (a jornada do membro, em etapas) --- */
+const planos = {
+  intro: "Escreva aqui como a Liga acompanha o membro, da entrada até o mercado."
+};
+const jornada = [  /* recomendado: 4 etapas; "quando" é opcional (ex.: "1º semestre") */
+  {quando:"Etapa 1", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]},
+  {quando:"Etapa 2", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]},
+  {quando:"Etapa 3", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]},
+  {quando:"Etapa 4", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]}
+];
+const beneficios = ["Benefício 1", "Benefício 2", "Benefício 3", "Benefício 4", "Benefício 5"];
+
+/* --- Redes sociais (usadas no rodapé e na página de Contato): cole aqui os links reais --- */
+const redes = {
+  instagram: "https://www.instagram.com/ligafinanceirafacamp/",
+  linkedin:  "https://www.linkedin.com/company/liga-financeira-facamp/"
+};
+
+const gestores = [
+  {nome:"Presidência",       resp:"Nome do Presidente", email:"presidencia@exemplo.com"},
+  {nome:"Secretaria-geral",  resp:"Victor",             email:"secretaria@exemplo.com"},
+  {nome:"Renda Variável",    resp:"Victor",             email:"rendavariavel@exemplo.com"}
+];
+/* ============================================= */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+/* Membros */
+const iniciais = n => n.split(" ").filter(Boolean).slice(0,2).map(p => p[0]).join("").toUpperCase();
+const silhueta = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2" fill="currentColor"/><path d="M3.8 21c.7-4.3 4-6.8 8.2-6.8s7.5 2.5 8.2 6.8z" fill="currentColor"/></svg>';
+/* Se a foto não carregar (arquivo faltando), volta para o ícone de pessoa */
+document.addEventListener("error", e => {
+  if (e.target.tagName === "IMG" && e.target.parentElement?.classList.contains("av")) e.target.parentElement.innerHTML = silhueta;
+}, true);
+const avatar = m => `<div class="av">${m.foto ? `<img src="${esc(m.foto)}" alt="Foto de ${esc(m.nome)}" loading="lazy">` : silhueta}</div>`;
+const icoIn = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.84h-4z"/></svg>';
+const linkIn = m => /^https:\/\//.test(m.linkedin||"") ? `<a class="in" href="${esc(m.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn de ${esc(m.nome)}">${icoIn}</a>` : "";
+
+$("alta").innerHTML = altaGestao.map(m =>
+  `<article class="lider">${avatar(m)}<div class="cargo">${esc(m.cargo)}</div><h3>${esc(m.nome)}</h3>${m.curso?`<p>${esc(m.curso)}</p>`:""}${linkIn(m)}</article>`).join("");
+
+$("diretores").innerHTML = gestao.map(m =>
+  `<article class="diretor">${avatar(m)}<div class="d-area">${esc(m.cargo)}</div><h3>${esc(m.nome)}</h3>${m.curso?`<p>${esc(m.curso)}</p>`:""}${linkIn(m)}</article>`).join("");
+
+const grupos = ["Todos", ...new Set(equipe.map(m => m.area))];
+let grupoAtual = "Todos";
+function renderEquipe(){
+  $("filtros").innerHTML = grupos.map(g =>
+    `<button type="button" aria-pressed="${g===grupoAtual}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  $("lista").innerHTML = equipe.filter(m => grupoAtual==="Todos" || m.area===grupoAtual)
+    .sort((a,b) => (a.cargo==="Analista"?0:1) - (b.cargo==="Analista"?0:1))
+    .map(m => `<article class="membro">${avatar(m)}<div><h3>${esc(m.nome)}</h3><p>${esc(m.cargo)}</p><div class="area-tag">${esc(m.area)}</div></div>${linkIn(m)}</article>`).join("");
+}
+$("filtros").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  grupoAtual = b.dataset.g; renderEquipe();
+});
+renderEquipe();
+
+/* O que fazemos */
+$("pilares").innerHTML = pilares.map((p,i) =>
+  `<article class="pilar"><div class="num">${i+1}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><button type="button" data-alvo="${esc(p.alvo)}">Ver mais ↓</button></article>`).join("");
+$("pilares").addEventListener("click", e => {
+  const b = e.target.closest("button[data-alvo]"); if (b) $(b.dataset.alvo).scrollIntoView({behavior:"smooth"});
+});
+$("aulas").innerHTML = aulas.map(a => `<div class="topico"><b>${esc(a.nome)}</b><p>${esc(a.txt)}</p></div>`).join("");
+$("projetos").innerHTML = projetos.map((p,i) =>
+  `<article class="proj"><div class="passo">Projeto ${i+1}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p></article>`).join("");
+const icoMudo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><line x1="17" y1="9" x2="22" y2="14"/><line x1="22" y1="9" x2="17" y2="14"/></svg>';
+const icoSom = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const icoPlay = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>';
+$("videos").innerHTML = videos.map(v => {
+  let tela;
+  if (v.arquivo) tela = `<div class="tela"><video src="${esc(v.arquivo)}"${v.capa?` poster="${esc(v.capa)}"`:""} muted loop playsinline preload="metadata"></video><button type="button" class="som" aria-label="Ativar som" aria-pressed="false">${icoMudo}</button></div>`;
+  else if (/^https:\/\//.test(v.link||"")) tela = `<a class="tela" href="${esc(v.link)}" target="_blank" rel="noopener" aria-label="Assistir ${esc(v.titulo)}"><span class="play">${icoPlay}</span></a>`;
+  else tela = `<div class="tela"><span class="play">${icoPlay}</span><span class="vazio">Espaço para vídeo<br>formato Reels (9:16)</span></div>`;
+  return `<article class="video">${tela}<h3>${esc(v.titulo)}</h3><p>${esc(v.sub)}</p></article>`;
+}).join("");
+/* Vídeos rodam sozinhos (sem som) quando aparecem na tela e pausam quando saem.
+   Navegadores só permitem rodar automaticamente com o som desligado; o botão liga o som de um vídeo por vez. */
+const vids = [...document.querySelectorAll("#videos video")];
+const obsVideos = new IntersectionObserver(ents => {
+  for (const en of ents) { if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause(); }
+}, {threshold: .35});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) vids.forEach(v => obsVideos.observe(v));
+$("videos").addEventListener("click", e => {
+  const b = e.target.closest(".som"), v = e.target.closest(".tela")?.querySelector("video");
+  if (!v) return;
+  if (!b) { v.paused ? v.play().catch(() => {}) : v.pause(); return; }
+  const ligar = v.muted;
+  vids.forEach(o => { o.muted = true; const ob = o.parentElement.querySelector(".som"); ob.innerHTML = icoMudo; ob.setAttribute("aria-pressed","false"); ob.setAttribute("aria-label","Ativar som"); });
+  if (ligar) { v.muted = false; v.play().catch(() => {}); b.innerHTML = icoSom; b.setAttribute("aria-pressed","true"); b.setAttribute("aria-label","Desativar som"); }
+});
+
+$("lista-visitas").innerHTML = visitas.map(v => `<div class="visita"><b>${esc(v.empresa)}</b><span>${esc(v.quando)}</span></div>`).join("");
+
+/* Morning Call */
+$("mc-fontes").innerHTML = mcFontes.map(f => `<span>${esc(f)}</span>`).join("");
+const nomesMes = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const diasSem = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+const rotuloMes = k => { const [a,m] = k.split("-").map(Number); return `${nomesMes[m-1][0].toUpperCase()+nomesMes[m-1].slice(1)} de ${a}`; };
+let edicoes = [], mesesAcervo = [];
+function renderAcervo(){
+  if (!edicoes.length) { $("mc-total").textContent = ""; $("acervo").innerHTML = '<p class="vazio-acervo">As edições aparecem aqui automaticamente assim que o primeiro Morning Call for publicado.</p>'; return; }
+  const f = $("mc-mes").value, lista = edicoes.filter(e => !f || e.mes === f);
+  $("mc-total").textContent = `${lista.length} ${lista.length === 1 ? "edição" : "edições"}`;
+  let html = "";
+  for (const k of mesesAcervo.filter(k => !f || k === f)) {
+    html += `<div class="acervo-mes">${rotuloMes(k)}</div><div class="arquivos">` + lista.filter(e => e.mes === k).map(e => {
+      const dia = `${String(e.dt.getDate()).padStart(2,"0")}/${String(e.dt.getMonth()+1).padStart(2,"0")}/${e.dt.getFullYear()}`;
+      const miolo = `<div class="ico">PDF</div><div><b>${dia}</b><span>${e.manchete ? esc(e.manchete) : diasSem[e.dt.getDay()]}</span></div>`;
+      return e.arquivo
+        ? `<a class="arq" href="${esc(e.arquivo)}" target="_blank" rel="noopener">${miolo}<span class="abrir">Abrir ↗</span></a>`
+        : `<div class="arq sem">${miolo}<span class="abrir">Em breve</span></div>`;
+    }).join("") + `</div>`;
+  }
+  $("acervo").innerHTML = html;
+}
+$("mc-mes").addEventListener("change", renderAcervo);
+fetch("morning-calls/acervo.json", {cache:"no-store"}).then(r => r.ok ? r.json() : []).catch(() => []).then(dados => {
+  edicoes = (Array.isArray(dados) ? dados : []).filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.data || "")).map(e => {
+    const [a,m,d] = e.data.split("-").map(Number);
+    return {data:e.data, arquivo:String(e.arquivo||""), manchete:String(e.manchete||""), dt:new Date(a,m-1,d), mes:e.data.slice(0,7)};
+  }).sort((x,y) => y.dt - x.dt);
+  mesesAcervo = [...new Set(edicoes.map(e => e.mes))];
+  $("mc-mes").innerHTML = `<option value="">Todos</option>` + mesesAcervo.map(k => `<option value="${k}">${rotuloMes(k)}</option>`).join("");
+  renderAcervo();
+});
+
+/* Calendário: agrupa por mês, esmaece o que passou e destaca o próximo */
+const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const semana = ["dom","seg","ter","qua","qui","sex","sáb"];
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const lista = eventos.map(e => { const [a,m,d] = e.data.split("-").map(Number); return {...e, dt:new Date(a,m-1,d)}; })
+                     .sort((x,y) => x.dt - y.dt);
+const prox = lista.find(e => e.dt >= hoje);
+let mesAtual = "", html = "";
+for(const e of lista){
+  const chave = `${meses[e.dt.getMonth()]} de ${e.dt.getFullYear()}`;
+  if(chave !== mesAtual){ html += `<div class="mes">${chave[0].toUpperCase()+chave.slice(1)}</div>`; mesAtual = chave; }
+  const cls = e === prox ? "prox" : (e.dt < hoje ? "passou" : "");
+  html += `<article class="ev ${cls}"><div class="dia">${String(e.dt.getDate()).padStart(2,"0")}<small>${semana[e.dt.getDay()]}</small></div><div><h3>${esc(e.nome)}</h3><p>${esc(e.local)}</p></div><span class="tipo">${esc(e.tipo)}</span></article>`;
+}
+$("cal").innerHTML = html;
+
+/* Início: missão, valores, objetivos e planos */
+$("missao-intro").textContent = missao.intro;
+$("missao-texto").textContent = missao.texto;
+$("valores").innerHTML = valores.map(v => `<div class="valor"><b>${esc(v.nome)}</b><p>${esc(v.txt)}</p></div>`).join("");
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#7CB33B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>';
+$("objetivos").innerHTML = objetivos.map(o => `<li>${check}<div><b>${esc(o.nome)}</b><span>${esc(o.txt)}</span></div></li>`).join("");
+$("planos-intro").textContent = planos.intro;
+$("jornada").innerHTML = jornada.map((e,i) =>
+  `<li class="etapa"><div class="marco">${i+1}</div><div class="quando">${esc(e.quando)}</div><h3>${esc(e.nome)}</h3><ul>${e.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
+$("beneficios").innerHTML = beneficios.map(b => `<span>${esc(b)}</span>`).join("");
+
+/* Redes sociais */
+for (const id of ["link-instagram","btn-instagram"]) $(id).href = redes.instagram;
+for (const id of ["link-linkedin","btn-linkedin"])  $(id).href = redes.linkedin;
+
+/* Contato */
+$("gestores").innerHTML = gestores.map(g =>
+  `<div class="gestor"><h3>${esc(g.nome)}</h3><p>${esc(g.resp)}</p><a class="mail" href="mailto:${esc(g.email)}">${esc(g.email)}</a></div>`).join("");
+
+$("ano").textContent = hoje.getFullYear();
+
+/* Páginas: cada item do menu mostra uma página (Início, Membros...).
+   O endereço muda para #membros, #calendario etc., então dá para mandar o link direto de uma página. */
+const paginas = ["inicio","membros","atuacao","morning-call","calendario","contato"];
+const navLinks = [...document.querySelectorAll(".links a")];
+function mostrarPagina(){
+  const atual = paginas.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
+  document.querySelectorAll("[data-page]").forEach(s => s.hidden = s.dataset.page !== atual);
+  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + atual));
+  document.title = (atual === "inicio" ? "" : navLinks.find(a => a.getAttribute("href") === "#" + atual).textContent + " · ") + "Liga Financeira Facamp";
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", mostrarPagina);
+mostrarPagina();
+}
+</script>
+</body>
+</html>

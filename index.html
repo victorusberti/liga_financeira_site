@@ -76,6 +76,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .hero-fundo::before{content:"";position:absolute;inset:0;background:#154C4D;mix-blend-mode:color}
 .hero-fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 60% at 72% 50%,#7CB33B26 0%,transparent 70%),linear-gradient(90deg,#0c2b2ca6 0%,#0c2b2c40 50%,transparent 75%),linear-gradient(180deg,#0f3a3bb3 0%,#154C4D8c 40%,#154C4D99 70%,#0c2b2cd9 100%)}
 @keyframes aprox{from{transform:scale(1.12)}}
+/* Capa da página Membros (foto da equipe) */
+.equipe-capa{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#0c2b2c;min-height:min(82vh,680px);display:flex;align-items:flex-end}
+.equipe-fundo{position:absolute;inset:0;z-index:-1;background:url("fotos/equipe.jpg") center 30%/cover no-repeat;animation:aprox 18s ease-out both}
+.equipe-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#154C4D33 0%,transparent 35%,#154C4D99 68%,#0c2b2cf2 100%),linear-gradient(90deg,#0c2b2c80 0%,transparent 55%)}
+.equipe-texto{padding:0 max(5vw,16px) clamp(36px,6vw,64px);width:100%;box-sizing:border-box;max-width:calc(1180px + 2*max(5vw,16px))}
+.equipe-capa .tag{color:var(--lima)}
+.equipe-capa h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;text-shadow:0 2px 24px #0c2b2c99}
+.equipe-capa p{font-size:18px;color:#f2f8f5;max-width:52ch;margin-top:14px;padding-left:16px;border-left:2px solid var(--lima);text-shadow:0 1px 12px #0c2b2caa}
+@media(max-width:760px){.equipe-capa{min-height:min(70vh,520px)}.equipe-fundo{background-position:center 25%}}
+@media(prefers-reduced-motion:reduce){.equipe-fundo{animation:none}}
+
 .hero-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,620px)}
 .hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;text-shadow:0 2px 24px #0c2b2c99}
 .hero h1 span{display:block;color:var(--lima);text-shadow:none}
@@ -449,11 +460,18 @@ footer .brand{color:#fff}
 </section>
 
 <!-- Membros, parte 1: Alta Gestão -->
+<section class="equipe-capa" data-page="membros">
+  <div class="equipe-fundo" aria-hidden="true"></div>
+  <div class="wrap equipe-texto">
+    <div class="tag">Quem faz a Liga</div>
+    <h1>Membros</h1>
+    <p>Alunos da FACAMP que estudam, analisam e vivem o mercado financeiro juntos.</p>
+  </div>
+</section>
+
 <section class="band" data-page="membros">
   <div class="wrap">
-    <div class="tag">Quem faz a Liga</div>
-    <h1 class="t">Membros</h1>
-    <h2 class="sub" style="font-size:clamp(24px,3vw,30px)">Alta Gestão</h2>
+    <h2 class="sub" style="font-size:clamp(24px,3vw,30px);margin-top:0">Alta Gestão</h2>
     <p class="lead">Presidência, vice-presidência e secretaria-geral: quem conduz a Liga e responde por ela.</p>
     <div class="alta" id="alta"></div>
   </div>

@@ -526,7 +526,7 @@ footer .brand{color:#fff}
   <div class="wrap">
     <div class="tag">Agenda dos membros</div>
     <h1 class="t">Calendário 2027</h1>
-    <p class="lead">Aulas, reuniões, projetos, visitas e processo seletivo da Liga, mês a mês. Escolha o mês e filtre pelo tipo de atividade.</p>
+    <p class="lead">Aulas, projetos, palestras, conexões e processo seletivo da Liga, mês a mês. Escolha o mês e filtre pelo tipo de atividade.</p>
     <div class="cal-meses" id="cal-meses" role="tablist" aria-label="Meses de 2027"></div>
     <div class="cal-tipos" id="cal-tipos" role="group" aria-label="Filtrar por tipo"></div>
     <div class="cal-box">
@@ -539,7 +539,7 @@ footer .brand{color:#fff}
     </div>
     <h3 class="cal-sub" id="cal-sub"></h3>
     <div class="cal-lista" id="cal-lista"></div>
-    <p class="exemplo">Eventos de exemplo: me passe as datas reais de 2027 para preencher.</p>
+    <p class="exemplo">Calendário montado a partir do Planejamento LFF 2027. Eventos marcados "a confirmar" ainda são suposições.</p>
   </div>
 </section>
 
@@ -652,28 +652,88 @@ const mcFontes = ["XP Investimentos", "Itaú BBA", "Genial Investimentos"];
 
 /* --- Calendário 2027 ---
    Um evento por linha. data: "AAAA-MM-DD" · tipo: um dos nomes da lista tiposEvento (define a cor).
-   Feriados nacionais são calculados sozinhos (inclusive Carnaval, Páscoa e Corpus Christi). */
+   local é opcional. */
 const anoCalendario = 2027;
 const tiposEvento = [
-  {nome:"Aula",              cor:"#154C4D"},
-  {nome:"Projeto",           cor:"#5f9a2a"},
-  {nome:"Reunião",           cor:"#2f7f86"},
-  {nome:"Visita",            cor:"#b7791f"},
+  {nome:"Ciclo Básico",      cor:"#2f7f86"},
+  {nome:"Aula obrigatória",  cor:"#154C4D"},
+  {nome:"Aula opcional",     cor:"#5f9a2a"},
+  {nome:"Projeto",           cor:"#b7791f"},
   {nome:"Processo seletivo", cor:"#7a4f9a"},
-  {nome:"Evento",            cor:"#c0504d"}
+  {nome:"Palestra",          cor:"#3b6fb6"},
+  {nome:"Conexões",          cor:"#c0504d"},
+  {nome:"Evento",            cor:"#5a6f6d"}
 ];
+/* Eventos tirados da planilha "Planejamento LFF_2027". */
 const eventos = [
-  {data:"2027-02-17", nome:"Reunião de abertura do semestre",     local:"Online · 20h",          tipo:"Reunião"},
-  {data:"2027-02-24", nome:"Abertura do processo seletivo",       local:"Inscrições online",     tipo:"Processo seletivo"},
-  {data:"2027-03-03", nome:"Aula: Análise fundamentalista",       local:"Sala a definir · 19h",  tipo:"Aula"},
-  {data:"2027-03-10", nome:"Aula: Demonstrativos financeiros",    local:"Sala a definir · 19h",  tipo:"Aula"},
-  {data:"2027-03-15", nome:"Dinâmica do processo seletivo",       local:"FACAMP · 18h",          tipo:"Processo seletivo"},
-  {data:"2027-03-17", nome:"Aula: Renda fixa",                    local:"Sala a definir · 19h",  tipo:"Aula"},
-  {data:"2027-03-24", nome:"Aula: Macroeconomia e indicadores",   local:"Sala a definir · 19h",  tipo:"Aula"},
-  {data:"2027-04-07", nome:"Início dos projetos de valuation",    local:"FACAMP · 19h",          tipo:"Projeto"},
-  {data:"2027-04-22", nome:"Visita técnica",                      local:"São Paulo · empresa a definir", tipo:"Visita"},
-  {data:"2027-05-19", nome:"Apresentação de teses",               local:"Auditório · 19h",       tipo:"Projeto"},
-  {data:"2027-06-16", nome:"Encerramento do semestre",            local:"A definir",             tipo:"Evento"}
+  {data:"2027-02-23", nome:"Palestra 1", local:"", tipo:"Palestra"},
+  {data:"2027-02-25", nome:"Palestra 2", local:"", tipo:"Palestra"},
+  {data:"2027-03-01", nome:"Case do processo seletivo", local:"", tipo:"Processo seletivo"},
+  {data:"2027-03-02", nome:"Entrevistas do processo seletivo", local:"", tipo:"Processo seletivo"},
+  {data:"2027-03-03", nome:"Entrevistas do processo seletivo", local:"", tipo:"Processo seletivo"},
+  {data:"2027-03-04", nome:"Entrevistas do processo seletivo", local:"", tipo:"Processo seletivo"},
+  {data:"2027-03-08", nome:"Ciclo Básico: Liga Financeira", local:"", tipo:"Ciclo Básico"},
+  {data:"2027-03-09", nome:"Regulação no SFN", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-03-10", nome:"Introdução a investimento", local:"", tipo:"Aula opcional"},
+  {data:"2027-03-10", nome:"O que é uma commodity?", local:"", tipo:"Aula opcional"},
+  {data:"2027-03-11", nome:"Reunião de projetos", local:"", tipo:"Projeto"},
+  {data:"2027-03-15", nome:"Ciclo Básico: Macroeconomia básica", local:"", tipo:"Ciclo Básico"},
+  {data:"2027-03-16", nome:"Matemática financeira", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-03-17", nome:"O que é research?", local:"", tipo:"Aula opcional"},
+  {data:"2027-03-17", nome:"Recuperação judicial I", local:"", tipo:"Aula opcional"},
+  {data:"2027-03-18", nome:"Reunião de projetos", local:"", tipo:"Projeto"},
+  {data:"2027-03-22", nome:"Ciclo Básico: Renda fixa", local:"", tipo:"Ciclo Básico"},
+  {data:"2027-03-23", nome:"Política econômica", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-03-24", nome:"Ações", local:"", tipo:"Aula opcional"},
+  {data:"2027-03-24", nome:"Excel", local:"", tipo:"Aula opcional"},
+  {data:"2027-03-25", nome:"Reunião de projetos", local:"", tipo:"Projeto"},
+  {data:"2027-03-29", nome:"Ciclo Básico: Renda variável", local:"", tipo:"Ciclo Básico"},
+  {data:"2027-03-30", nome:"Renda fixa I", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-03-31", nome:"Banco de dados e análise", local:"", tipo:"Aula opcional"},
+  {data:"2027-03-31", nome:"O agro no Brasil", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-01", nome:"Apresentação de projetos: Simulação de M&A e Case jurídico", local:"", tipo:"Projeto"},
+  {data:"2027-04-05", nome:"Ciclo Básico: DRE", local:"", tipo:"Ciclo Básico"},
+  {data:"2027-04-06", nome:"Renda fixa II", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-04-07", nome:"PPT", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-07", nome:"Recuperação judicial II", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-08", nome:"Finance Week (a confirmar)", local:"", tipo:"Conexões"},
+  {data:"2027-04-08", nome:"Reunião de projetos", local:"", tipo:"Projeto"},
+  {data:"2027-04-09", nome:"Finance Week (a confirmar)", local:"", tipo:"Conexões"},
+  {data:"2027-04-10", nome:"Finance Week (a confirmar)", local:"", tipo:"Conexões"},
+  {data:"2027-04-12", nome:"Ciclo Básico: DFC", local:"", tipo:"Ciclo Básico"},
+  {data:"2027-04-13", nome:"Renda variável", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-04-14", nome:"Fundos imobiliários", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-14", nome:"O que move os preços", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-15", nome:"Apresentação de projetos: Carta Macro", local:"", tipo:"Projeto"},
+  {data:"2027-04-17", nome:"Minicurso Marex (a confirmar)", local:"", tipo:"Conexões"},
+  {data:"2027-04-19", nome:"Ciclo Básico: Entrega final", local:"", tipo:"Ciclo Básico"},
+  {data:"2027-04-20", nome:"Fundos de investimento", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-04-21", nome:"Oficina Jurídico", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-21", nome:"Variant view", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-22", nome:"Reunião de projetos", local:"", tipo:"Projeto"},
+  {data:"2027-04-27", nome:"Previdência e seguros", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-04-28", nome:"Bitcoin", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-28", nome:"IA", local:"", tipo:"Aula opcional"},
+  {data:"2027-04-29", nome:"Apresentação de projetos: Case jurídico", local:"", tipo:"Projeto"},
+  {data:"2027-05-04", nome:"Planejamento financeiro", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-05-05", nome:"Mercado futuro e hedge", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-05", nome:"Oficina Research", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-06", nome:"Apresentação de projetos: Simulação de Hedge", local:"", tipo:"Projeto"},
+  {data:"2027-05-11", nome:"Conduta & Suitability", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-05-12", nome:"Recuperação extrajudicial I", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-12", nome:"SQL", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-13", nome:"Interliga (a confirmar)", local:"", tipo:"Conexões"},
+  {data:"2027-05-13", nome:"Reunião de projetos", local:"", tipo:"Projeto"},
+  {data:"2027-05-14", nome:"Interliga (a confirmar)", local:"", tipo:"Conexões"},
+  {data:"2027-05-18", nome:"Crimes no mercado financeiro", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-05-19", nome:"Cadeia do agro", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-19", nome:"Exterior stocks", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-20", nome:"Reunião de projetos", local:"", tipo:"Projeto"},
+  {data:"2027-05-25", nome:"Inovação no mercado financeiro", local:"", tipo:"Aula obrigatória"},
+  {data:"2027-05-26", nome:"Power BI", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-26", nome:"Recuperação extrajudicial II", local:"", tipo:"Aula opcional"},
+  {data:"2027-05-27", nome:"Apresentação de projetos: Valuation, Carta Macro e Case jurídico", local:"", tipo:"Projeto"},
+  {data:"2027-06-01", nome:"Fim das aulas do 1º semestre", local:"", tipo:"Evento"}
 ];
 
 /* --- Início: Missão, valores e objetivos --- */
@@ -830,24 +890,10 @@ const semana = ["dom","seg","ter","qua","qui","sex","sáb"];
 const hoje = new Date(); hoje.setHours(0,0,0,0);
 const chaveDia = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
 const corTipo = t => (tiposEvento.find(x => x.nome === t) || {cor:"#5a6f6d"}).cor;
-/* Feriados nacionais: fixos + móveis a partir da Páscoa (algoritmo de Meeus) */
-function feriadosDoAno(a){
-  const f={}, add=(dt,n)=>f[chaveDia(dt)]=n;
-  [["01-01","Confraternização Universal"],["04-21","Tiradentes"],["05-01","Dia do Trabalho"],["09-07","Independência"],
-   ["10-12","N. Sra. Aparecida"],["11-02","Finados"],["11-15","Proclamação da República"],["11-20","Consciência Negra"],["12-25","Natal"]]
-    .forEach(([md,n]) => { const [m,d]=md.split("-").map(Number); add(new Date(a,m-1,d),n); });
-  const A=a%19,B=Math.floor(a/100),C=a%100,D=Math.floor(B/4),E=B%4,F=Math.floor((B+8)/25),G=Math.floor((B-F+1)/3),
-        H=(19*A+B-D-G+15)%30,I=Math.floor(C/4),K=C%4,L=(32+2*E+2*I-H-K)%7,M=Math.floor((A+11*H+22*L)/451),
-        mes=Math.floor((H+L-7*M+114)/31),dia=((H+L-7*M+114)%31)+1, pascoa=new Date(a,mes-1,dia);
-  const rel=n=>new Date(a,pascoa.getMonth(),pascoa.getDate()+n);
-  add(rel(-48),"Carnaval"); add(rel(-47),"Carnaval"); add(rel(-2),"Sexta-feira Santa"); add(pascoa,"Páscoa"); add(rel(60),"Corpus Christi");
-  return f;
-}
-const feriados = feriadosDoAno(anoCalendario);
 const evs = eventos.map(e => { const [a,m,d] = e.data.split("-").map(Number); return {...e, dt:new Date(a,m-1,d)}; })
                    .filter(e => e.dt.getFullYear() === anoCalendario).sort((x,y) => x.dt - y.dt);
 const tiposAtivos = new Set(tiposEvento.map(t => t.nome));
-let mesSel = hoje.getFullYear() === anoCalendario ? hoje.getMonth() : (hoje.getFullYear() > anoCalendario ? 11 : 0);
+let mesSel = hoje.getFullYear() === anoCalendario ? hoje.getMonth() : (hoje.getFullYear() > anoCalendario ? 11 : (evs[0] ? evs[0].dt.getMonth() : 0));
 const visiveis = () => evs.filter(e => tiposAtivos.has(e.tipo));
 const Mai = s => s[0].toUpperCase()+s.slice(1);
 
@@ -864,18 +910,18 @@ function renderCalendario(alvo){
   let g = semana.map(d => `<div class="sem">${Mai(d)}</div>`).join("");
   for (let i = 0; i < ini.getDay(); i++) g += `<div class="cel fora"></div>`;
   for (let d = 1; d <= diasNoMes; d++) {
-    const dt = new Date(anoCalendario, mesSel, d), k = chaveDia(dt), fer = feriados[k];
-    const cls = ["cel", dt.getDay()%6===0||fer ? "fds" : "", +dt===+hoje ? "hoje" : ""].join(" ");
+    const dt = new Date(anoCalendario, mesSel, d), k = chaveDia(dt);
+    const cls = ["cel", dt.getDay()%6===0 ? "fds" : "", +dt===+hoje ? "hoje" : ""].join(" ");
     const pills = doMes.filter(e => e.dt.getDate() === d).map(e =>
       `<button type="button" class="pill" style="background:${corTipo(e.tipo)}" data-ev="${evs.indexOf(e)}" title="${esc(e.nome)}">${esc(e.nome)}</button>`).join("");
-    g += `<div class="${cls}"><span class="d">${d}</span>${fer?`<span class="fer">${esc(fer)}</span>`:""}<div class="pills">${pills}</div></div>`;
+    g += `<div class="${cls}"><span class="d">${d}</span><div class="pills">${pills}</div></div>`;
   }
   const resto = (7 - (ini.getDay() + diasNoMes) % 7) % 7;
   for (let i = 0; i < resto; i++) g += `<div class="cel fora"></div>`;
   $("cal-grade").innerHTML = g;
   $("cal-sub").textContent = `Eventos de ${meses[mesSel]}` + (doMes.length ? ` (${doMes.length})` : "");
   $("cal-lista").innerHTML = doMes.length ? doMes.map(e =>
-    `<article class="ev ${e.dt < hoje ? "passou" : ""}" id="ev-${evs.indexOf(e)}" style="--c:${corTipo(e.tipo)}"><div class="dia">${String(e.dt.getDate()).padStart(2,"0")}<small>${semana[e.dt.getDay()]}</small></div><div><h3>${esc(e.nome)}</h3><p>${esc(e.local)}</p></div><span class="tipo"><i class="ev-dot" style="background:${corTipo(e.tipo)}"></i>${esc(e.tipo)}</span></article>`).join("")
+    `<article class="ev ${e.dt < hoje ? "passou" : ""}" id="ev-${evs.indexOf(e)}" style="--c:${corTipo(e.tipo)}"><div class="dia">${String(e.dt.getDate()).padStart(2,"0")}<small>${semana[e.dt.getDay()]}</small></div><div><h3>${esc(e.nome)}</h3>${e.local?`<p>${esc(e.local)}</p>`:""}</div><span class="tipo"><i class="ev-dot" style="background:${corTipo(e.tipo)}"></i>${esc(e.tipo)}</span></article>`).join("")
     : `<p class="cal-vazio">Nenhum evento neste mês${tiposAtivos.size < tiposEvento.length ? " com os filtros escolhidos" : ""}.</p>`;
   if (alvo != null) { const el = $("ev-"+alvo); if (el) { el.classList.add("alvo"); el.scrollIntoView({behavior:"smooth", block:"center"}); } }
 }

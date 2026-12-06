@@ -78,9 +78,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 @keyframes aprox{from{transform:scale(1.12)}}
 [hidden]{display:none!important}
 /* Capa da página Morning Call (arte clara, texto escuro à esquerda) */
-.mc-capa{position:relative;overflow:hidden;isolation:isolate;background:#f6f8f9;min-height:min(82vh,680px);display:flex;align-items:center}
+.mc-capa{position:relative;overflow:hidden;isolation:isolate;background:#f6f8f9;min-height:min(82vh,680px);display:flex;align-items:flex-end}
 .mc-capa-img{position:absolute;inset:0;z-index:-1;background:url("fotos/morning-call.jpg") right center/cover no-repeat;opacity:.5}
-.mc-capa-texto{width:100%;box-sizing:border-box;max-width:calc(1180px + 2*max(5vw,16px));margin:0 auto;padding:0 max(5vw,16px)}
+.mc-capa-texto{width:100%;box-sizing:border-box;max-width:calc(1180px + 2*max(5vw,16px));margin:0 auto;padding:0 max(5vw,16px) clamp(36px,6vw,64px)}
 .mc-capa-texto>*{max-width:min(44%,520px)}
 .mc-capa h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;color:var(--petroleo)}
 .mc-capa .tag{color:#4f7d1f}

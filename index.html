@@ -163,14 +163,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .sub{margin-top:8px}
 /* Alta gestão: cartões grandes */
 .alta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:34px}
-.lider{background:var(--petroleo);color:#fff;border-radius:20px;padding:30px 26px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.lider .av{width:112px;height:112px;border-radius:50%;font-size:34px;background:#ffffff14;border:3px solid var(--lima)}
-.lider .cargo{font-size:13px;font-weight:700;color:var(--lima);margin-top:18px}
+.lider{background:transparent;color:var(--petroleo);padding:10px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.lider .av{width:150px;height:150px;border-radius:50%;font-size:40px;box-shadow:0 10px 28px #154c4d33}
+.lider .cargo{font-size:13px;font-weight:700;color:#5d9426;margin-top:18px;text-transform:uppercase;letter-spacing:.06em}
 .lider h3{font-size:22px;margin-top:4px}
-.lider p{color:#cfe2dd;font-size:14px;margin-top:6px}
+.lider p{color:#5b6b6a;font-size:14px;margin-top:6px}
 .in{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;margin-top:14px;background:#ffffff14;color:#fff}
 .in:hover{background:var(--lima);color:#0e2e2e}
 .in svg{width:18px;height:18px}
+.lider .in{background:var(--bg2);color:var(--ink)}
 /* Gestão: diretores por área */
 .diretores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:34px}
 .diretor{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--lima);border-radius:14px;padding:22px}

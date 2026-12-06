@@ -56,17 +56,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 /* Faixa de cotações */
 .cotacoes{background:#0f3a3b;color:#e8f1ee;border-bottom:1px solid #ffffff14;display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);min-height:42px;font-size:14px}
 .cotacoes[hidden]{display:none}
-.cot-trilho{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;flex:1;padding:9px 0}
-.cot-trilho::-webkit-scrollbar{display:none}
-.cot-lista{display:flex;gap:inherit;flex:none}
-.cot-trilho{align-items:center}
+.cot-trilho{flex:1;overflow:hidden;padding:9px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.cot-mover{display:flex;width:max-content;animation:letreiro var(--dur,40s) linear infinite}
+.cot-trilho:hover .cot-mover{animation-play-state:paused}
+.cot-grupo{display:flex;gap:36px;padding-right:36px;flex:none}
+@keyframes letreiro{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.cot-mover{animation:none}.cot-trilho{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cot-grupo[aria-hidden]{display:none}}
 .cot{display:flex;gap:8px;align-items:baseline;white-space:nowrap;flex:none}
 .cot b{font-weight:700;color:#fff}
 .cot span{font-variant-numeric:tabular-nums;color:#cfe2dd}
 .cot em{font-style:normal;font-weight:700;font-size:13px}
 .cot em.up{color:#9ad66a}.cot em.down{color:#ff8a7a}.cot em.flat{color:#a9c6c0}
 .cot-hora{flex:none;font-size:12px;color:#8fb0aa;white-space:nowrap}
-@media(max-width:600px){.cot-trilho{gap:20px}}
+@media(max-width:600px){.cot-hora{display:none}.cot-grupo{gap:26px;padding-right:26px}}
 
 /* Hero */
 .hero{background:var(--petroleo);color:#fff;position:relative;overflow:hidden}
@@ -371,7 +373,8 @@ footer .brand{color:#fff}
 <main>
 <!-- Faixa de cotações (só no Início). Dados em cotacoes.json, atualizado pelo GitHub Actions. -->
 <div class="cotacoes" data-page="inicio" id="cotacoes" hidden aria-label="Cotações do mercado">
-  <div class="cot-trilho"><div class="cot-lista" id="cot-itens"></div><span class="cot-hora" id="cot-hora"></span></div>
+  <div class="cot-trilho"><div class="cot-mover" id="cot-itens"></div></div>
+  <span class="cot-hora" id="cot-hora"></span>
 </div>
 <section class="hero band" data-page="inicio">
   <div class="wrap">
@@ -960,18 +963,28 @@ fetch("cotacoes.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).cat
   if (!d || !Array.isArray(d.itens) || !d.itens.length) return;
   const nf = (v, c) => Number(v).toLocaleString("pt-BR", {minimumFractionDigits:c, maximumFractionDigits:c});
   const fmtValor = i => i.fmt === "brl" ? "R$ " + nf(i.valor, 4) : i.fmt === "usd" ? "US$ " + nf(i.valor, 0) : nf(i.valor, 0) + " pts";
-  $("cot-itens").innerHTML = d.itens.map(i => {
+  const grupo = d.itens.map(i => {
     const v = typeof i.var === "number" ? i.var : null;
     const cls = v == null ? "flat" : v > 0 ? "up" : v < 0 ? "down" : "flat";
     const txt = v == null ? "" : (v > 0 ? "▲ +" : v < 0 ? "▼ " : "") + nf(v, 2) + "%";
     return `<div class="cot"><b>${esc(i.nome)}</b><span>${esc(fmtValor(i))}</span><em class="${cls}">${esc(txt)}</em></div>`;
   }).join("");
-  const dt = new Date(d.atualizado);
-  $("cot-hora").textContent = d.exemplo ? "Dados de exemplo" :
-    "Atualizado " + dt.toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + " · " + (d.fonte || "");
+  /* Letreiro: a lista aparece duas vezes e desliza metade do caminho, então o loop não tem emenda.
+     Se a lista for curta, repete até cobrir a largura da tela. */
   $("cotacoes").dataset.ok = "1";
   const pg = location.hash.slice(1);
   $("cotacoes").hidden = paginas.includes(pg) && pg !== "inicio";
+  let rep = 1;
+  $("cot-itens").innerHTML = `<div class="cot-grupo">${grupo}</div>`;
+  const larg = $("cot-itens").firstChild.offsetWidth || 900;
+  rep = Math.max(1, Math.ceil(window.innerWidth / larg));
+  const bloco = `<div class="cot-grupo">${grupo.repeat ? Array(rep).fill(grupo).join("") : grupo}</div>`;
+  $("cot-itens").innerHTML = bloco + bloco.replace('class="cot-grupo"', 'class="cot-grupo" aria-hidden="true"');
+  $("cot-itens").style.setProperty("--dur", Math.round(larg * rep / 45) + "s");
+  const dt = new Date(d.atualizado);
+  $("cot-hora").textContent = d.exemplo ? "Dados de exemplo" :
+    "Atualizado " + dt.toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + " · " + (d.fonte || "");
+
 });
 
 /* Início: missão, valores, objetivos e planos */

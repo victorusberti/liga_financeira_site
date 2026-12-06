@@ -155,6 +155,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .etapa{position:relative}
 .marco{width:128px;height:128px;border-radius:50%;background:#fff;border:3px solid var(--lima);display:grid;place-items:center;box-shadow:0 0 0 8px var(--bg),0 10px 24px #154c4d26;position:relative;overflow:hidden}
 .marco img{width:100%;height:100%;object-fit:contain;display:block;padding:18px;box-sizing:border-box}
+.etapa:first-child .marco img{padding:9px}
 .etapa .quando{font-size:13px;font-weight:700;color:var(--lima);margin-top:16px}
 .etapa h3{margin-top:4px}
 .etapa ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
@@ -164,7 +165,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 @media(max-width:860px){
   .jornada{grid-template-columns:1fr;gap:0;padding-left:0}
   .jornada::before{left:44px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--petroleo),var(--lima))}
-  .marco{width:88px;height:88px}.marco img{padding:12px}
+  .marco{width:88px;height:88px}.marco img{padding:12px}.etapa:first-child .marco img{padding:6px}
   .etapa{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 18px;padding-bottom:28px}
   .etapa>*:not(.marco){grid-column:2}
   .etapa .quando{margin-top:10px;grid-row:1}
@@ -859,7 +860,7 @@ const planos = {
   intro: "Na Liga, o membro cresce em três etapas: aprende o básico do mercado, aplica esse conhecimento em projetos técnicos e, com destaque, passa a liderar novos projetos."
 };
 const jornada = [  /* "quando" é o rótulo acima do nome; "itens" são as características da etapa */
-  {quando:"Etapa 1", nome:"Ciclo Básico", icone:"fotos/etapa-1.png", itens:[
+  {quando:"Etapa 1", nome:"Ciclo Básico", icone:"fotos/etapa-1.png?v=2", itens:[
     "Processo básico da Liga Financeira.",
     "Os membros aprendem o básico do mercado financeiro.",
     "Fazem uma apresentação e são promovidos a analistas."]},

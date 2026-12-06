@@ -233,17 +233,52 @@ a.arq:hover{border-color:var(--lima)}
 @media(max-width:860px){.mc-intro{grid-template-columns:1fr}}
 
 /* Calendário */
-.cal{margin-top:30px;display:grid;gap:12px}
-.mes{font:600 15px Sora,sans-serif;color:var(--muted);margin:18px 0 2px}
-.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
-.dia{font:700 30px/1 Sora,sans-serif;color:light-dark(var(--petroleo),var(--lima))}
+.cal-meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:30px}
+.cal-meses button,.cal-tipos button{font:600 14px Manrope,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;position:relative}
+.cal-meses button[aria-selected=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+.cal-meses button .n{position:absolute;top:3px;right:5px;font-size:11px;color:var(--lima);font-weight:700}
+.cal-tipos{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.cal-tipos button{border-radius:999px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.cal-tipos button[aria-pressed=false]{opacity:.45}
+.cal-tipos i,.ev-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.cal-box{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cal-topo{display:flex;align-items:center;justify-content:space-between;background:var(--petroleo);color:#fff;padding:12px 14px}
+.cal-topo h2{color:#fff;font-size:clamp(20px,2.4vw,26px)}
+.cal-nav{width:44px;height:44px;border-radius:10px;border:0;background:#ffffff18;color:#fff;font:700 24px/1 Sora,sans-serif;cursor:pointer}
+.cal-nav:hover{background:var(--lima);color:#0e2e2e}
+.cal-nav:disabled{opacity:.3;cursor:default;background:#ffffff18;color:#fff}
+.cal-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-grade .sem{font-size:13px;font-weight:700;color:var(--muted);text-align:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cel{min-height:104px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:3px}
+.cel:nth-child(7n){border-right:0}
+.cel.fora{background:var(--bg2)}
+.cel .d{font:600 14px Sora,sans-serif}
+.cel.fds .d{color:var(--muted)}
+.cel.hoje .d{background:var(--lima);color:#0e2e2e;border-radius:6px;padding:0 6px;align-self:flex-start}
+.cel .fer{font-size:11px;color:light-dark(#b04a2a,#ffab8f);line-height:1.2}
+.cel .pills{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0}
+.pill{display:block;max-width:100%;font-size:12px;line-height:1.25;color:#fff;border-radius:6px;padding:3px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;text-align:left;cursor:pointer;font-family:Manrope,sans-serif;font-weight:600}
+.cal-sub{font-size:20px;margin:30px 0 12px;color:light-dark(var(--petroleo),#fff)}
+.cal-lista{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px 18px;scroll-margin-top:90px}
+.ev.alvo{box-shadow:0 0 0 3px var(--lima)}
+.dia{font:700 28px/1 Sora,sans-serif;color:light-dark(var(--petroleo),var(--lima))}
 .dia small{display:block;font:500 13px Manrope,sans-serif;color:var(--muted);margin-top:4px}
 .ev h3{font-size:17px}
 .ev p{font-size:14px;color:var(--muted);margin-top:2px}
-.tipo{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:light-dark(#e6f2dc,#1d4a2c);color:light-dark(#3d6a14,#b6e08a);white-space:nowrap}
+.tipo{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--bg2);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .ev.passou{opacity:.55}
-.ev.prox{border:2px solid var(--lima)}
-.ev.prox .tipo::after{content:" · próximo"}
+.cal-vazio{padding:22px;border:2px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+@media(max-width:860px){.cal-meses{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){
+  .cel{min-height:54px;padding:4px;align-items:center}
+  .cel .fer{display:none}
+  .pill{width:8px;height:8px;padding:0;border-radius:50%;font-size:0;display:inline-block}
+  .cel .pills{flex-direction:row;flex-wrap:wrap;gap:3px;justify-content:center}
+  .ev{grid-template-columns:52px minmax(0,1fr);gap:12px}
+  .ev .tipo{grid-column:2;justify-self:start}
+  .dia{font-size:22px}
+}
 
 /* Contato */
 .contato{background:var(--petroleo);color:#fff}
@@ -490,10 +525,21 @@ footer .brand{color:#fff}
 <section class="band" data-page="calendario">
   <div class="wrap">
     <div class="tag">Agenda dos membros</div>
-    <h1 class="t">Calendário</h1>
-    <p class="lead">Aulas, reuniões, apresentações e prazos da Liga. Eventos já realizados aparecem esmaecidos e o próximo fica destacado.</p>
-    <div class="cal" id="cal"></div>
-    <p class="exemplo">Eventos de exemplo: me passe as datas reais para preencher.</p>
+    <h1 class="t">Calendário 2027</h1>
+    <p class="lead">Aulas, reuniões, projetos, visitas e processo seletivo da Liga, mês a mês. Escolha o mês e filtre pelo tipo de atividade.</p>
+    <div class="cal-meses" id="cal-meses" role="tablist" aria-label="Meses de 2027"></div>
+    <div class="cal-tipos" id="cal-tipos" role="group" aria-label="Filtrar por tipo"></div>
+    <div class="cal-box">
+      <div class="cal-topo">
+        <button type="button" class="cal-nav" id="cal-ant" aria-label="Mês anterior">‹</button>
+        <h2 id="cal-titulo"></h2>
+        <button type="button" class="cal-nav" id="cal-prox" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="cal-grade" id="cal-grade"></div>
+    </div>
+    <h3 class="cal-sub" id="cal-sub"></h3>
+    <div class="cal-lista" id="cal-lista"></div>
+    <p class="exemplo">Eventos de exemplo: me passe as datas reais de 2027 para preencher.</p>
   </div>
 </section>
 
@@ -604,13 +650,30 @@ const visitas = [
    atualiza sozinho a cada edição (data, manchete e caminho do PDF). */
 const mcFontes = ["XP Investimentos", "Itaú BBA", "Genial Investimentos"];
 
-const eventos = [ /* data no formato AAAA-MM-DD */
-  {data:"2026-11-18", nome:"Aula: Introdução ao valuation",    local:"Sala a definir · 19h",     tipo:"Aula"},
-  {data:"2026-12-02", nome:"Reunião geral de membros",         local:"Online · 20h",             tipo:"Reunião"},
-  {data:"2026-12-09", nome:"Apresentação de teses do semestre", local:"Auditório · 19h",         tipo:"Projeto"},
-  {data:"2026-12-16", nome:"Encerramento do semestre",         local:"A definir",                tipo:"Evento"},
-  {data:"2027-02-24", nome:"Abertura do processo seletivo",    local:"Inscrições online",        tipo:"Processo seletivo"},
-  {data:"2027-03-10", nome:"Aula: Demonstrativos financeiros", local:"Sala a definir · 19h",     tipo:"Aula"}
+/* --- Calendário 2027 ---
+   Um evento por linha. data: "AAAA-MM-DD" · tipo: um dos nomes da lista tiposEvento (define a cor).
+   Feriados nacionais são calculados sozinhos (inclusive Carnaval, Páscoa e Corpus Christi). */
+const anoCalendario = 2027;
+const tiposEvento = [
+  {nome:"Aula",              cor:"#154C4D"},
+  {nome:"Projeto",           cor:"#5f9a2a"},
+  {nome:"Reunião",           cor:"#2f7f86"},
+  {nome:"Visita",            cor:"#b7791f"},
+  {nome:"Processo seletivo", cor:"#7a4f9a"},
+  {nome:"Evento",            cor:"#c0504d"}
+];
+const eventos = [
+  {data:"2027-02-17", nome:"Reunião de abertura do semestre",     local:"Online · 20h",          tipo:"Reunião"},
+  {data:"2027-02-24", nome:"Abertura do processo seletivo",       local:"Inscrições online",     tipo:"Processo seletivo"},
+  {data:"2027-03-03", nome:"Aula: Análise fundamentalista",       local:"Sala a definir · 19h",  tipo:"Aula"},
+  {data:"2027-03-10", nome:"Aula: Demonstrativos financeiros",    local:"Sala a definir · 19h",  tipo:"Aula"},
+  {data:"2027-03-15", nome:"Dinâmica do processo seletivo",       local:"FACAMP · 18h",          tipo:"Processo seletivo"},
+  {data:"2027-03-17", nome:"Aula: Renda fixa",                    local:"Sala a definir · 19h",  tipo:"Aula"},
+  {data:"2027-03-24", nome:"Aula: Macroeconomia e indicadores",   local:"Sala a definir · 19h",  tipo:"Aula"},
+  {data:"2027-04-07", nome:"Início dos projetos de valuation",    local:"FACAMP · 19h",          tipo:"Projeto"},
+  {data:"2027-04-22", nome:"Visita técnica",                      local:"São Paulo · empresa a definir", tipo:"Visita"},
+  {data:"2027-05-19", nome:"Apresentação de teses",               local:"Auditório · 19h",       tipo:"Projeto"},
+  {data:"2027-06-16", nome:"Encerramento do semestre",            local:"A definir",             tipo:"Evento"}
 ];
 
 /* --- Início: Missão, valores e objetivos --- */
@@ -761,21 +824,68 @@ fetch("morning-calls/acervo.json", {cache:"no-store"}).then(r => r.ok ? r.json()
   renderAcervo();
 });
 
-/* Calendário: agrupa por mês, esmaece o que passou e destaca o próximo */
+/* Calendário 2027: grade mensal, seletor de meses e filtro por tipo */
 const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const semana = ["dom","seg","ter","qua","qui","sex","sáb"];
 const hoje = new Date(); hoje.setHours(0,0,0,0);
-const lista = eventos.map(e => { const [a,m,d] = e.data.split("-").map(Number); return {...e, dt:new Date(a,m-1,d)}; })
-                     .sort((x,y) => x.dt - y.dt);
-const prox = lista.find(e => e.dt >= hoje);
-let mesAtual = "", html = "";
-for(const e of lista){
-  const chave = `${meses[e.dt.getMonth()]} de ${e.dt.getFullYear()}`;
-  if(chave !== mesAtual){ html += `<div class="mes">${chave[0].toUpperCase()+chave.slice(1)}</div>`; mesAtual = chave; }
-  const cls = e === prox ? "prox" : (e.dt < hoje ? "passou" : "");
-  html += `<article class="ev ${cls}"><div class="dia">${String(e.dt.getDate()).padStart(2,"0")}<small>${semana[e.dt.getDay()]}</small></div><div><h3>${esc(e.nome)}</h3><p>${esc(e.local)}</p></div><span class="tipo">${esc(e.tipo)}</span></article>`;
+const chaveDia = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+const corTipo = t => (tiposEvento.find(x => x.nome === t) || {cor:"#5a6f6d"}).cor;
+/* Feriados nacionais: fixos + móveis a partir da Páscoa (algoritmo de Meeus) */
+function feriadosDoAno(a){
+  const f={}, add=(dt,n)=>f[chaveDia(dt)]=n;
+  [["01-01","Confraternização Universal"],["04-21","Tiradentes"],["05-01","Dia do Trabalho"],["09-07","Independência"],
+   ["10-12","N. Sra. Aparecida"],["11-02","Finados"],["11-15","Proclamação da República"],["11-20","Consciência Negra"],["12-25","Natal"]]
+    .forEach(([md,n]) => { const [m,d]=md.split("-").map(Number); add(new Date(a,m-1,d),n); });
+  const A=a%19,B=Math.floor(a/100),C=a%100,D=Math.floor(B/4),E=B%4,F=Math.floor((B+8)/25),G=Math.floor((B-F+1)/3),
+        H=(19*A+B-D-G+15)%30,I=Math.floor(C/4),K=C%4,L=(32+2*E+2*I-H-K)%7,M=Math.floor((A+11*H+22*L)/451),
+        mes=Math.floor((H+L-7*M+114)/31),dia=((H+L-7*M+114)%31)+1, pascoa=new Date(a,mes-1,dia);
+  const rel=n=>new Date(a,pascoa.getMonth(),pascoa.getDate()+n);
+  add(rel(-48),"Carnaval"); add(rel(-47),"Carnaval"); add(rel(-2),"Sexta-feira Santa"); add(pascoa,"Páscoa"); add(rel(60),"Corpus Christi");
+  return f;
 }
-$("cal").innerHTML = html;
+const feriados = feriadosDoAno(anoCalendario);
+const evs = eventos.map(e => { const [a,m,d] = e.data.split("-").map(Number); return {...e, dt:new Date(a,m-1,d)}; })
+                   .filter(e => e.dt.getFullYear() === anoCalendario).sort((x,y) => x.dt - y.dt);
+const tiposAtivos = new Set(tiposEvento.map(t => t.nome));
+let mesSel = hoje.getFullYear() === anoCalendario ? hoje.getMonth() : (hoje.getFullYear() > anoCalendario ? 11 : 0);
+const visiveis = () => evs.filter(e => tiposAtivos.has(e.tipo));
+const Mai = s => s[0].toUpperCase()+s.slice(1);
+
+function renderCalendario(alvo){
+  const vis = visiveis();
+  $("cal-meses").innerHTML = meses.map((m,i) => { const n = vis.filter(e => e.dt.getMonth()===i).length;
+    return `<button type="button" role="tab" data-m="${i}" aria-selected="${i===mesSel}">${Mai(m.slice(0,3))}${n?`<span class="n">${n}</span>`:""}</button>`; }).join("");
+  $("cal-tipos").innerHTML = tiposEvento.map(t =>
+    `<button type="button" data-t="${esc(t.nome)}" aria-pressed="${tiposAtivos.has(t.nome)}"><i style="background:${t.cor}"></i>${esc(t.nome)}</button>`).join("");
+  $("cal-titulo").textContent = `${Mai(meses[mesSel])} de ${anoCalendario}`;
+  $("cal-ant").disabled = mesSel === 0; $("cal-prox").disabled = mesSel === 11;
+  const doMes = vis.filter(e => e.dt.getMonth() === mesSel);
+  const ini = new Date(anoCalendario, mesSel, 1), diasNoMes = new Date(anoCalendario, mesSel+1, 0).getDate();
+  let g = semana.map(d => `<div class="sem">${Mai(d)}</div>`).join("");
+  for (let i = 0; i < ini.getDay(); i++) g += `<div class="cel fora"></div>`;
+  for (let d = 1; d <= diasNoMes; d++) {
+    const dt = new Date(anoCalendario, mesSel, d), k = chaveDia(dt), fer = feriados[k];
+    const cls = ["cel", dt.getDay()%6===0||fer ? "fds" : "", +dt===+hoje ? "hoje" : ""].join(" ");
+    const pills = doMes.filter(e => e.dt.getDate() === d).map(e =>
+      `<button type="button" class="pill" style="background:${corTipo(e.tipo)}" data-ev="${evs.indexOf(e)}" title="${esc(e.nome)}">${esc(e.nome)}</button>`).join("");
+    g += `<div class="${cls}"><span class="d">${d}</span>${fer?`<span class="fer">${esc(fer)}</span>`:""}<div class="pills">${pills}</div></div>`;
+  }
+  const resto = (7 - (ini.getDay() + diasNoMes) % 7) % 7;
+  for (let i = 0; i < resto; i++) g += `<div class="cel fora"></div>`;
+  $("cal-grade").innerHTML = g;
+  $("cal-sub").textContent = `Eventos de ${meses[mesSel]}` + (doMes.length ? ` (${doMes.length})` : "");
+  $("cal-lista").innerHTML = doMes.length ? doMes.map(e =>
+    `<article class="ev ${e.dt < hoje ? "passou" : ""}" id="ev-${evs.indexOf(e)}" style="--c:${corTipo(e.tipo)}"><div class="dia">${String(e.dt.getDate()).padStart(2,"0")}<small>${semana[e.dt.getDay()]}</small></div><div><h3>${esc(e.nome)}</h3><p>${esc(e.local)}</p></div><span class="tipo"><i class="ev-dot" style="background:${corTipo(e.tipo)}"></i>${esc(e.tipo)}</span></article>`).join("")
+    : `<p class="cal-vazio">Nenhum evento neste mês${tiposAtivos.size < tiposEvento.length ? " com os filtros escolhidos" : ""}.</p>`;
+  if (alvo != null) { const el = $("ev-"+alvo); if (el) { el.classList.add("alvo"); el.scrollIntoView({behavior:"smooth", block:"center"}); } }
+}
+$("cal-meses").addEventListener("click", e => { const b = e.target.closest("button[data-m]"); if (b) { mesSel = +b.dataset.m; renderCalendario(); } });
+$("cal-tipos").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (!b) return;
+  const t = b.dataset.t; tiposAtivos.has(t) ? tiposAtivos.delete(t) : tiposAtivos.add(t); renderCalendario(); });
+$("cal-ant").addEventListener("click", () => { if (mesSel > 0) { mesSel--; renderCalendario(); } });
+$("cal-prox").addEventListener("click", () => { if (mesSel < 11) { mesSel++; renderCalendario(); } });
+$("cal-grade").addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) renderCalendario(+b.dataset.ev); });
+renderCalendario();
 
 /* Início: missão, valores, objetivos e planos */
 $("missao-intro").textContent = missao.intro;

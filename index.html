@@ -288,7 +288,10 @@ a.arq:hover{border-color:var(--lima)}
 .gestor{background:#ffffff0f;border:1px solid #ffffff22;border-radius:14px;padding:22px}
 .gestor p{color:#cfe2dd;font-size:14px}
 .gestor .mail{display:block;margin-top:12px;color:var(--lima);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
-.redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.redes{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.app{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:#ffffff14;border:1px solid #ffffff2e;color:#fff;transition:background .2s,color .2s,transform .2s}
+.app:hover{background:var(--lima);border-color:var(--lima);color:#0e2e2e;transform:translateY(-2px)}
+.app svg{width:30px;height:30px}
 main{min-height:calc(100vh - 140px)}
 .alt{background:var(--bg2)}
 footer{background:#0f3a3b;color:#a9c6c0;font-size:14px;padding:36px max(5vw,16px) 24px}
@@ -550,8 +553,8 @@ footer .brand{color:#fff}
     <p class="lead">Dúvidas sobre a Liga, o processo seletivo ou parcerias? Fale direto com um dos nossos gestores.</p>
     <div class="gestores" id="gestores"></div>
     <div class="redes">
-      <a class="btn p" id="btn-instagram" href="#" target="_blank" rel="noopener">Instagram da Liga</a>
-      <a class="btn s" id="btn-linkedin" href="#" target="_blank" rel="noopener">LinkedIn da Liga</a>
+      <a class="app" id="btn-instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram da Liga Financeira Facamp" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
+      <a class="app" id="btn-linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn da Liga Financeira Facamp" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.84h-4z"/></svg></a>
     </div>
     <p class="exemplo" style="color:#a9c6c0">Contatos provisórios: me envie os e-mails e links reais.</p>
   </div>

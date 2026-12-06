@@ -77,6 +77,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .hero-fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 60% at 72% 50%,#7CB33B26 0%,transparent 70%),linear-gradient(90deg,#0c2b2ca6 0%,#0c2b2c40 50%,transparent 75%),linear-gradient(180deg,#0f3a3bb3 0%,#154C4D8c 40%,#154C4D99 70%,#0c2b2cd9 100%)}
 @keyframes aprox{from{transform:scale(1.12)}}
 [hidden]{display:none!important}
+/* Capa da página Morning Call (arte clara, texto escuro à esquerda) */
+.mc-capa{position:relative;overflow:hidden;isolation:isolate;background:#e9eef0;min-height:min(82vh,680px);display:flex;align-items:center}
+.mc-capa-img{position:absolute;inset:0;z-index:-1;background:url("fotos/morning-call.jpg") right center/cover no-repeat}
+.mc-capa-texto{width:100%;box-sizing:border-box;max-width:calc(1180px + 2*max(5vw,16px));margin:0 auto;padding:0 max(5vw,16px)}
+.mc-capa-texto>*{max-width:min(44%,520px)}
+.mc-capa h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;color:var(--petroleo)}
+.mc-capa .tag{color:#4f7d1f}
+.mc-capa p{font-size:18px;color:#2c4a4a;margin-top:14px;padding-left:16px;border-left:2px solid var(--lima)}
+@media(max-width:760px){.mc-capa{display:block;min-height:0}.mc-capa-img{position:static;aspect-ratio:1376/768;background-size:cover}.mc-capa-texto{padding-block:24px 8px}.mc-capa-texto>*{max-width:none}}
 /* Capa da página Membros (foto da equipe) */
 .equipe-capa{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#0c2b2c;min-height:min(82vh,680px);display:flex;align-items:flex-end}
 .equipe-fundo{position:absolute;inset:0;z-index:-1;background:url("fotos/equipe.jpg") center 30%/cover no-repeat;animation:aprox 18s ease-out both}
@@ -555,12 +564,19 @@ footer .brand{color:#fff}
 </section>
 
 <!-- Morning Call, parte 1: introdução -->
+<section class="mc-capa" data-page="morning-call">
+  <div class="mc-capa-img" aria-hidden="true"></div>
+  <div class="mc-capa-texto">
+    <div class="tag">Resumo diário do mercado</div>
+    <h1>Morning Call</h1>
+    <p>Os Morning Calls das principais casas de análise, reunidos em um só arquivo todo dia útil, antes da abertura.</p>
+  </div>
+</section>
+
 <section class="band" data-page="morning-call">
   <div class="wrap mc-intro">
     <div>
-      <div class="tag">Resumo diário do mercado</div>
-      <h1 class="t">Morning Call</h1>
-      <p class="lead">O Morning Call da Liga é um resumo diário do que aconteceu no mercado, feito a partir das fontes usadas no nosso plug-in: os Morning Calls das principais casas de análise do país.</p>
+      <p class="lead" style="margin-top:0">O Morning Call da Liga é um resumo diário do que aconteceu no mercado, feito a partir das fontes usadas no nosso plug-in: os Morning Calls das principais casas de análise do país.</p>
       <p style="margin-top:14px">Em vez de ler vários relatórios, o membro encontra em um só arquivo o que cada casa destacou, o que elas têm em comum e onde discordam.</p>
       <div class="fontes" id="mc-fontes"></div>
     </div>

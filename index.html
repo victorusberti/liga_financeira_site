@@ -89,7 +89,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .mc-capa p{font-size:18px;color:#2c4a4a;margin-top:14px;padding-left:16px;border-left:2px solid var(--lima)}
 @media(max-width:760px){.mc-capa{display:block;min-height:0}.mc-capa-img{position:static;height:auto;width:100%;aspect-ratio:1376/768;background-size:cover;-webkit-mask-image:none;mask-image:none}.mc-capa-texto{padding-block:24px 8px}.mc-capa-texto>*{max-width:none}}
 /* Capa da página Membros (foto da equipe) */
-.equipe-capa{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#0c2b2c;min-height:min(58vh,460px);display:flex;align-items:flex-end}
+.equipe-capa{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#0c2b2c;min-height:min(82vh,680px);display:flex;align-items:flex-end}
+.equipe-capa[data-page=atuacao]{min-height:min(58vh,460px)}
 .equipe-fundo{position:absolute;inset:0;z-index:-1;background:url("fotos/equipe.jpg") center 30%/cover no-repeat;animation:aprox 18s ease-out both}
 .equipe-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#154C4D33 0%,transparent 35%,#154C4D99 68%,#0c2b2cf2 100%),linear-gradient(90deg,#0c2b2c80 0%,transparent 55%)}
 .equipe-texto{padding:0 max(5vw,16px) clamp(36px,6vw,64px);width:100%;box-sizing:border-box;max-width:calc(1180px + 2*max(5vw,16px))}
@@ -98,7 +99,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .equipe-capa p{font-size:18px;color:#f2f8f5;max-width:52ch;margin-top:14px;padding-left:16px;border-left:2px solid var(--lima);text-shadow:0 1px 12px #0c2b2caa}
 .atu-fundo{background:#154C4D;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .atu-fundo>div{background:center/cover no-repeat;opacity:.38}
-@media(max-width:760px){.equipe-capa{min-height:min(58vh,440px)}.equipe-fundo{background-position:center 25%}}
+@media(max-width:760px){.equipe-capa[data-page=membros]{min-height:min(70vh,520px)}.equipe-capa[data-page=atuacao]{min-height:min(58vh,440px)}.equipe-fundo{background-position:center 25%}}
 @media(prefers-reduced-motion:reduce){.equipe-fundo{animation:none}}
 
 .hero-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,620px)}

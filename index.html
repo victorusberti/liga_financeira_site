@@ -153,6 +153,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .objetivos b{display:block}
 .objetivos span{color:var(--muted);font-size:15px}
 
+/* Início: galeria (carrossel de fotos) */
+.galeria{background:var(--petroleo);color:#fff;overflow:hidden;padding-inline:0}
+.galeria .wrap{width:calc(100% - 2*max(5vw,16px))}
+.galeria h2{color:#fff}
+.gal-palco{position:relative;height:clamp(260px,42vw,500px);margin-top:34px;outline:none;touch-action:pan-y}
+.gal-trilho{position:absolute;inset:0}
+.gal-item{position:absolute;top:0;left:50%;height:100%;margin:0;border-radius:6px;overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;cursor:pointer;background:#0c2b2c}
+.gal-item img{height:100%;width:auto;display:block}
+.gal-item.on{cursor:default;box-shadow:0 18px 40px #0006}
+.gal-seta{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:56px;height:56px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 8px #0008)}
+.gal-seta svg{width:44px;height:44px}
+.gal-seta:hover{color:var(--lima)}
+.gal-seta.ant{left:max(3vw,8px)}.gal-seta.prox{right:max(3vw,8px)}
+.gal-legenda{text-align:center;margin-top:18px;color:#d9ebe6;font-size:15px;min-height:1.5em;padding-inline:16px}
+.gal-pontos{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.gal-pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#ffffff55;cursor:pointer}
+.gal-pontos button[aria-current=true]{background:var(--lima);width:22px;border-radius:5px}
+@media(max-width:600px){.gal-seta{width:44px;height:44px}.gal-seta svg{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.gal-item{transition:none}}
 /* Início: planos para os membros (jornada) */
 .jornada{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
 .jornada::before{content:"";position:absolute;left:0;right:0;top:64px;height:3px;background:linear-gradient(90deg,var(--petroleo),var(--lima))}
@@ -489,6 +508,21 @@ footer .brand{color:#fff}
     <ol class="jornada" id="jornada"></ol>
     <div class="bloco"><h3>O que o membro leva da Liga</h3><div class="beneficios" id="beneficios"></div></div>
   </div>
+</section>
+
+<!-- Início, parte 5: galeria de fotos (carrossel) -->
+<section class="band galeria" data-page="inicio" id="sec-galeria" aria-roledescription="carrossel" aria-label="Galeria de fotos da Liga">
+  <div class="wrap">
+    <div class="tag">Galeria</div>
+    <h2>A Liga em fotos</h2>
+  </div>
+  <div class="gal-palco" id="gal-palco" tabindex="0">
+    <div class="gal-trilho" id="gal-trilho"></div>
+    <button class="gal-seta ant" id="gal-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="gal-seta prox" id="gal-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <p class="gal-legenda" id="gal-legenda" aria-live="polite"></p>
+  <div class="gal-pontos" id="gal-pontos"></div>
 </section>
 
 <!-- Membros, parte 1: Alta Gestão -->
@@ -876,6 +910,14 @@ const jornada = [  /* "quando" é o rótulo acima do nome; "itens" são as carac
     "Os analistas de destaque nos projetos são promovidos a diretores de projeto.",
     "Lideram novos projetos da Liga."]}
 ];
+/* --- Início: galeria de fotos (carrossel). Coloque as fotos em fotos/galeria/ e liste aqui, na ordem. --- */
+const galeria = [
+  {foto:"fotos/galeria/equipe.jpg",    legenda:"Equipe da Liga Financeira Facamp"},
+  {foto:"fotos/galeria/aulas.jpg",     legenda:"Aula de Corporate Banking na FACAMP"},
+  {foto:"fotos/galeria/visita-1.jpg",  legenda:"Visita ao Bank of America · 06/11/2026"},
+  {foto:"fotos/galeria/visita-2.jpg",  legenda:"Visita à sede da XP Inc. · 27/10/2026"},
+  {foto:"fotos/galeria/visita-3.jpg",  legenda:"Visita à Marex · 24/08/2026"}
+];
 const beneficios = ["Benefício 1", "Benefício 2", "Benefício 3", "Benefício 4", "Benefício 5"];
 
 /* --- Redes sociais (usadas no rodapé e na página de Contato): cole aqui os links reais --- */
@@ -1084,6 +1126,55 @@ $("planos-intro").textContent = planos.intro;
 $("jornada").innerHTML = jornada.map((e,i) =>
   `<li class="etapa"><div class="marco">${e.icone ? `<img src="${esc(e.icone)}" alt="${esc(e.nome)}">` : i+1}</div><div class="quando">${esc(e.quando)}</div><h3>${esc(e.nome)}</h3><ul>${e.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
 $("beneficios").innerHTML = beneficios.map(b => `<span>${esc(b)}</span>`).join("");
+
+/* Galeria: carrossel com a foto ativa no centro e as vizinhas nas laterais */
+(() => {
+  const trilho = $("gal-trilho"), palco = $("gal-palco"), n = galeria.length;
+  if (!n) { $("sec-galeria").remove(); return; }
+  trilho.innerHTML = galeria.map((g,i) => `<figure class="gal-item" data-i="${i}"><img src="${esc(g.foto)}" alt="${esc(g.legenda)}" loading="lazy" draggable="false"></figure>`).join("");
+  $("gal-pontos").innerHTML = galeria.map((g,i) => `<button aria-label="Foto ${i+1}"></button>`).join("");
+  const itens = [...trilho.children], pontos = [...$("gal-pontos").children];
+  let atual = 0, timer;
+  const larg = el => el.offsetWidth || palco.offsetHeight * .75;
+  function mostrar(i){
+    atual = (i + n) % n;
+    const gap = window.innerWidth < 600 ? 12 : 24;
+    const pos = {}; pos[atual] = -larg(itens[atual]) / 2;
+    let dir = larg(itens[atual]) / 2 + gap, esq = -larg(itens[atual]) / 2 - gap;
+    for (let k = 1; k <= Math.floor((n-1)/2) + 1 && k < n; k++){
+      const d = (atual + k) % n, e = (atual - k + n) % n;
+      if (!(d in pos)) { pos[d] = dir; dir += larg(itens[d]) + gap; }
+      if (!(e in pos)) { esq -= larg(itens[e]); pos[e] = esq; esq -= gap; }
+    }
+    itens.forEach((el,j) => {
+      const antes = el._pos;
+      if (antes !== undefined && Math.sign(antes) !== Math.sign(pos[j]) && j !== atual && Math.abs(antes - pos[j]) > palco.offsetWidth) {
+        el.style.transition = "none"; el.style.transform = `translateX(${pos[j]}px)`; el.offsetWidth; el.style.transition = "";
+      }
+      el.style.transform = `translateX(${pos[j]}px)`; el._pos = pos[j];
+      el.style.opacity = j === atual ? 1 : .45;
+      el.classList.toggle("on", j === atual);
+    });
+    pontos.forEach((p,j) => p.setAttribute("aria-current", j === atual));
+    $("gal-legenda").textContent = galeria[atual].legenda || "";
+  }
+  const auto = () => { clearInterval(timer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => mostrar(atual+1), 5000); };
+  $("gal-ant").onclick = () => { mostrar(atual-1); auto(); };
+  $("gal-prox").onclick = () => { mostrar(atual+1); auto(); };
+  pontos.forEach((p,j) => p.onclick = () => { mostrar(j); auto(); });
+  itens.forEach((el,j) => el.onclick = () => { if (j !== atual) { mostrar(j); auto(); } });
+  palco.addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("gal-ant").click(); if (e.key === "ArrowRight") $("gal-prox").click(); });
+  palco.addEventListener("mouseenter", () => clearInterval(timer));
+  palco.addEventListener("mouseleave", auto);
+  let x0 = null;
+  palco.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+  palco.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) (dx < 0 ? $("gal-prox") : $("gal-ant")).click(); x0 = null; });
+  itens.forEach(el => el.querySelector("img").addEventListener("load", () => mostrar(atual)));
+  window.addEventListener("resize", () => mostrar(atual));
+  window.addEventListener("hashchange", () => setTimeout(() => mostrar(atual), 0));
+  mostrar(0); auto();
+})();
+
 
 /* Redes sociais */
 for (const id of ["link-instagram","btn-instagram"]) $(id).href = redes.instagram;

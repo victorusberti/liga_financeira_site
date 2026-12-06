@@ -68,15 +68,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .cot em{font-style:normal;font-weight:800;font-size:14px}
 .cot em.up{color:#1f7a1f}.cot em.down{color:#c62828}.cot em.flat{color:#555}
 .cot-hora{flex:none;font-size:12px;color:#555;white-space:nowrap}
-@media(max-width:600px){.cot-hora{display:none}.cot-grupo{gap:26px;padding-right:26px}}
+@media(max-width:600px){.hero-centro{min-height:72vh}.cot-hora{display:none}.cot-grupo{gap:26px;padding-right:26px}}
 
 /* Hero */
-.hero{background:var(--petroleo);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,620px)}
-.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em}
-.hero h1 span{display:block;color:var(--lima)}
-.hero p{font-size:18px;color:#d6e6e2;max-width:52ch;margin-top:20px}
+.hero{background:#0c2b2c;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero-fundo{position:absolute;inset:0;z-index:-1;background:url("fotos/capa.jpg") center/cover no-repeat;transform:scale(1.04);animation:aprox 18s ease-out both}
+.hero-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c2b2ccc 0%,#0c2b2c99 45%,#0c2b2cdd 100%)}
+@keyframes aprox{from{transform:scale(1.12)}}
+.hero-centro{min-height:min(84vh,680px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:24px}
+.hero-logo{width:clamp(76px,9vw,110px);height:auto;color:#fff;overflow:visible;filter:drop-shadow(0 4px 14px #0006)}
+.hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em;margin-top:22px;text-shadow:0 2px 18px #0008}
+.hero h1 span{color:var(--lima)}
+.hero p{font-size:clamp(17px,1.6vw,20px);line-height:1.7;color:#eef5f3;max-width:60ch;margin-top:22px;text-shadow:0 1px 10px #0009}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .ctas{justify-content:center;margin-top:38px}
+.hero .btn.s{border:1.5px solid #fff;background:#0c2b2c55;backdrop-filter:blur(2px);font-size:16px;padding:0 26px;min-height:50px}
+.hero .btn.s:hover{background:var(--lima);border-color:var(--lima);color:#0e2e2e;filter:none}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
 .btn.p{background:var(--lima);color:#0e2e2e}
 .btn.s{border:1.5px solid #ffffff55;color:#fff}
@@ -86,7 +93,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .bar{transform-origin:50% 100%;transform-box:fill-box;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}
 .bar:nth-child(2){animation-delay:.08s}.bar:nth-child(3){animation-delay:.16s}.bar:nth-child(4){animation-delay:.24s}.bar:nth-child(5){animation-delay:.32s}
 @keyframes sobe{from{transform:scaleY(0);opacity:0}}
-@media(prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.bar,.hero-fundo{animation:none}html{scroll-behavior:auto}}
 
 /* Início / história */
 .historia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -323,8 +330,6 @@ footer .brand{color:#fff}
 .icones svg{width:24px;height:24px}
 
 @media(max-width:760px){
-  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:28px;padding-block:8px}
-  .art{max-width:280px;order:-1}
   .historia{grid-template-columns:1fr}
   .brand b{display:none}
 }
@@ -377,19 +382,14 @@ footer .brand{color:#fff}
   <span class="cot-hora" id="cot-hora"></span>
 </div>
 <section class="hero band" data-page="inicio">
-  <div class="wrap">
-    <div>
-      <h1>Liga Financeira <span>Facamp</span></h1>
-      <p>A entidade estudantil da FACAMP para quem quer viver o mercado financeiro na prática: análise de empresas, teses de investimento, modelagem e macroeconomia, construídas por alunos para alunos.</p>
-      <div class="ctas">
-        <a class="btn p" href="#atuacao">Conheça nossos projetos</a>
-        <a class="btn s" href="#calendario">Ver o calendário</a>
-      </div>
-    </div>
-    <div class="art">
-      <svg viewBox="40 30 360 390" style="color:#e9f3ef" role="img" aria-label="Logo da Liga Financeira Facamp">
-        <use href="#logo"/>
-      </svg>
+  <div class="hero-fundo" aria-hidden="true"></div>
+  <div class="wrap hero-centro">
+    <svg class="hero-logo" viewBox="40 30 360 390" role="img" aria-label="Logo da Liga Financeira Facamp"><use href="#logo"/></svg>
+    <h1>Liga Financeira <span>Facamp</span></h1>
+    <p>A entidade estudantil da FACAMP para quem quer viver o mercado financeiro na prática: análise de empresas, teses de investimento, modelagem e macroeconomia, construídas por alunos para alunos.</p>
+    <div class="ctas">
+      <a class="btn s" href="#atuacao">Conheça nossos projetos</a>
+      <a class="btn s" href="#calendario">Ver o calendário</a>
     </div>
   </div>
 </section>

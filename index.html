@@ -96,6 +96,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .equipe-capa .tag{color:var(--lima)}
 .equipe-capa h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;text-shadow:0 2px 24px #0c2b2c99}
 .equipe-capa p{font-size:18px;color:#f2f8f5;max-width:52ch;margin-top:14px;padding-left:16px;border-left:2px solid var(--lima);text-shadow:0 1px 12px #0c2b2caa}
+.atu-fundo{background:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.atu-fundo>div{background:center/cover no-repeat}
 @media(max-width:760px){.equipe-capa{min-height:min(70vh,520px)}.equipe-fundo{background-position:center 25%}}
 @media(prefers-reduced-motion:reduce){.equipe-fundo{animation:none}}
 
@@ -522,11 +524,22 @@ footer .brand{color:#fff}
 </section>
 
 <!-- O que fazemos, parte 1: resumo -->
+<section class="equipe-capa" data-page="atuacao">
+  <div class="equipe-fundo atu-fundo" aria-hidden="true">
+    <div style="background-image:url('fotos/atuacao-1.jpg')"></div>
+    <div style="background-image:url('fotos/atuacao-2.jpg')"></div>
+    <div style="background-image:url('fotos/atuacao-3.jpg')"></div>
+  </div>
+  <div class="wrap equipe-texto">
+    <div class="tag">Como a Liga funciona</div>
+    <h1>O que nós fazemos?</h1>
+    <p>Teoria, prática e contato direto com o mercado.</p>
+  </div>
+</section>
+
 <section class="band" data-page="atuacao">
   <div class="wrap">
-    <div class="tag">Como a Liga funciona</div>
-    <h1 class="t">O que nós fazemos?</h1>
-    <p class="lead">A formação na Liga segue três frentes que se complementam: primeiro a teoria, depois a prática e, por fim, o contato direto com o mercado.</p>
+    <p class="lead" style="margin-top:0">A formação na Liga segue três frentes que se complementam: primeiro a teoria, depois a prática e, por fim, o contato direto com o mercado.</p>
     <div class="pilares" id="pilares"></div>
   </div>
 </section>

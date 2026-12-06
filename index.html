@@ -220,9 +220,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .aulas-grade{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(20px,3vw,36px);align-items:start;margin-top:32px}
 .aulas-grade .topicos{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:1000px){.aulas-grade .topicos{grid-template-columns:1fr}}
-.aulas-video{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0d3536;box-shadow:0 12px 30px #154c4d33;position:sticky;top:90px}
+.aulas-video{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0d3536;box-shadow:0 12px 30px #154c4d33}
+.aulas-fig{margin:0;position:sticky;top:90px}
+.aulas-fig figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
 .aulas-video video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:760px){.aulas-grade{grid-template-columns:1fr}.aulas-video{position:static;max-width:260px;width:100%;justify-self:center}}
+@media(max-width:760px){.aulas-grade{grid-template-columns:1fr}.aulas-fig{position:static;max-width:260px;width:100%;justify-self:center}}
 .topico{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lima);border-radius:12px;padding:18px 20px}
 .topico b{font:600 16px Sora,sans-serif;display:block}
 .topico p{color:var(--muted);font-size:14px;margin-top:6px}
@@ -525,7 +527,7 @@ footer .brand{color:#fff}
     <h2>Aulas teóricas</h2>
     <p class="lead">Aulas dentro da faculdade com o objetivo de preparar os membros com o conhecimento teórico do mercado financeiro.</p>
     <div class="aulas-grade">
-      <div class="aulas-video"><video src="videos/aulas.mp4?v=2" poster="videos/aulas.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de uma aula da Liga"></video></div>
+      <figure class="aulas-fig"><div class="aulas-video"><video src="videos/aulas.mp4?v=2" poster="videos/aulas.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de uma aula da Liga"></video></div><figcaption>Aula de Corporate Banking na FACAMP</figcaption></figure>
       <div class="topicos" id="aulas"></div>
     </div>
   </div>

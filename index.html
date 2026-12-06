@@ -96,8 +96,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .equipe-capa .tag{color:var(--lima)}
 .equipe-capa h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;text-shadow:0 2px 24px #0c2b2c99}
 .equipe-capa p{font-size:18px;color:#f2f8f5;max-width:52ch;margin-top:14px;padding-left:16px;border-left:2px solid var(--lima);text-shadow:0 1px 12px #0c2b2caa}
-.atu-fundo{background:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.atu-fundo>div{background:center/cover no-repeat}
+.equipe-capa[data-page=atuacao]{min-height:min(58vh,460px)}
+.atu-fundo{background:#154C4D;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.atu-fundo>div{background:center/cover no-repeat;opacity:.38}
 @media(max-width:760px){.equipe-capa{min-height:min(70vh,520px)}.equipe-fundo{background-position:center 25%}}
 @media(prefers-reduced-motion:reduce){.equipe-fundo{animation:none}}
 

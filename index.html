@@ -73,15 +73,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 /* Hero */
 .hero{background:#0c2b2c;color:#fff;position:relative;overflow:hidden;isolation:isolate}
 .hero-fundo{position:absolute;inset:0;z-index:-1;background:url("fotos/capa.jpg") center/cover no-repeat;transform:scale(1.04);animation:aprox 18s ease-out both}
-.hero-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c2b2cdd 0%,#0c2b2cbb 45%,#0c2b2ce6 100%)}
+.hero-fundo::before{content:"";position:absolute;inset:0;background:#154C4D;mix-blend-mode:color}
+.hero-fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 60% at 72% 50%,#7CB33B26 0%,transparent 70%),linear-gradient(90deg,#0c2b2ca6 0%,#0c2b2c40 50%,transparent 75%),linear-gradient(180deg,#0f3a3bb3 0%,#154C4D8c 40%,#154C4D99 70%,#0c2b2cd9 100%)}
 @keyframes aprox{from{transform:scale(1.12)}}
 .hero-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,620px)}
-.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;text-shadow:0 2px 18px #0008}
-.hero h1 span{display:block;color:var(--lima)}
-.hero p{font-size:18px;color:#eef5f3;max-width:52ch;margin-top:20px;text-shadow:0 1px 10px #0009}
-.art svg{filter:drop-shadow(0 8px 24px #0007)}
+.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;text-shadow:0 2px 24px #0c2b2c99}
+.hero h1 span{display:block;color:var(--lima);text-shadow:none}
+.hero p{font-size:18px;font-weight:400;color:#f2f8f5;max-width:52ch;margin-top:22px;padding-left:16px;border-left:2px solid var(--lima);text-shadow:0 1px 12px #0c2b2caa}
+.art svg{filter:drop-shadow(0 0 32px #ffffff22) drop-shadow(0 10px 30px #0c2b2c88)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .btn.s{border:1.5px solid #ffffffaa;background:#0c2b2c55;backdrop-filter:blur(2px)}
+.hero .btn{border-radius:8px;letter-spacing:.02em}
+.hero .btn.p{box-shadow:0 6px 22px #7CB33B44}
+.hero .btn.s{border:1.5px solid #ffffffd9;background:transparent}
+.hero .btn.s:hover{background:#ffffff14}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
 .btn.p{background:var(--lima);color:#0e2e2e}
 .btn.s{border:1.5px solid #ffffff55;color:#fff}

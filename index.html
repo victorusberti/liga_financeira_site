@@ -151,9 +151,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 
 /* Início: planos para os membros (jornada) */
 .jornada{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
-.jornada::before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:linear-gradient(90deg,var(--petroleo),var(--lima))}
+.jornada::before{content:"";position:absolute;left:0;right:0;top:64px;height:3px;background:linear-gradient(90deg,var(--petroleo),var(--lima))}
 .etapa{position:relative}
-.marco{width:44px;height:44px;border-radius:50%;background:var(--lima);color:#0e2e2e;display:grid;place-items:center;font:700 16px Sora,sans-serif;box-shadow:0 0 0 6px var(--bg);position:relative}
+.marco{width:128px;height:128px;border-radius:50%;background:#fff;border:3px solid var(--lima);display:grid;place-items:center;box-shadow:0 0 0 8px var(--bg),0 10px 24px #154c4d26;position:relative;overflow:hidden}
+.marco img{width:100%;height:100%;object-fit:contain;display:block;padding:18px;box-sizing:border-box}
 .etapa .quando{font-size:13px;font-weight:700;color:var(--lima);margin-top:16px}
 .etapa h3{margin-top:4px}
 .etapa ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
@@ -162,8 +163,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .beneficios span{font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
 @media(max-width:860px){
   .jornada{grid-template-columns:1fr;gap:0;padding-left:0}
-  .jornada::before{left:21px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--petroleo),var(--lima))}
-  .etapa{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px;padding-bottom:28px}
+  .jornada::before{left:44px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--petroleo),var(--lima))}
+  .marco{width:88px;height:88px}.marco img{padding:12px}
+  .etapa{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 18px;padding-bottom:28px}
   .etapa>*:not(.marco){grid-column:2}
   .etapa .quando{margin-top:10px;grid-row:1}
   .marco{grid-row:1/span 3}
@@ -857,15 +859,15 @@ const planos = {
   intro: "Na Liga, o membro cresce em três etapas: aprende o básico do mercado, aplica esse conhecimento em projetos técnicos e, com destaque, passa a liderar novos projetos."
 };
 const jornada = [  /* "quando" é o rótulo acima do nome; "itens" são as características da etapa */
-  {quando:"Etapa 1", nome:"Ciclo Básico", itens:[
+  {quando:"Etapa 1", nome:"Ciclo Básico", icone:"fotos/etapa-1.png", itens:[
     "Processo básico da Liga Financeira.",
     "Os membros aprendem o básico do mercado financeiro.",
     "Fazem uma apresentação e são promovidos a analistas."]},
-  {quando:"Etapa 2", nome:"Analista", itens:[
+  {quando:"Etapa 2", nome:"Analista", icone:"fotos/etapa-2.png", itens:[
     "Processo intermediário da Liga Financeira.",
     "Os membros estudam e fazem projetos técnicos sobre finanças.",
     "Podem fazer parte de um núcleo de estudos."]},
-  {quando:"Etapa 3", nome:"Diretor de Projeto", itens:[
+  {quando:"Etapa 3", nome:"Diretor de Projeto", icone:"fotos/etapa-3.png", itens:[
     "Os analistas de destaque nos projetos são promovidos a diretores de projeto.",
     "Lideram novos projetos da Liga."]}
 ];
@@ -1075,7 +1077,7 @@ const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#7CB33B" stroke-widt
 $("objetivos").innerHTML = objetivos.map(o => `<li>${check}<div><b>${esc(o.nome)}</b><span>${esc(o.txt)}</span></div></li>`).join("");
 $("planos-intro").textContent = planos.intro;
 $("jornada").innerHTML = jornada.map((e,i) =>
-  `<li class="etapa"><div class="marco">${i+1}</div><div class="quando">${esc(e.quando)}</div><h3>${esc(e.nome)}</h3><ul>${e.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
+  `<li class="etapa"><div class="marco">${e.icone ? `<img src="${esc(e.icone)}" alt="${esc(e.nome)}">` : i+1}</div><div class="quando">${esc(e.quando)}</div><h3>${esc(e.nome)}</h3><ul>${e.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
 $("beneficios").innerHTML = beneficios.map(b => `<span>${esc(b)}</span>`).join("");
 
 /* Redes sociais */

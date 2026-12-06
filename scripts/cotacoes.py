@@ -11,11 +11,11 @@ ATIVOS = [  # nome exibido, símbolo no Yahoo, formato
 ]
 
 def cotacao(simbolo):
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(simbolo) + "?range=5d&interval=1d"
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(simbolo) + "?range=1d&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     meta = json.load(urllib.request.urlopen(req, timeout=20))["chart"]["result"][0]["meta"]
     preco = meta["regularMarketPrice"]
-    anterior = meta.get("chartPreviousClose") or meta.get("previousClose")
+    anterior = meta.get("previousClose") or meta.get("chartPreviousClose")  # fechamento do dia anterior
     var = (preco / anterior - 1) * 100 if anterior else None
     return preco, var
 

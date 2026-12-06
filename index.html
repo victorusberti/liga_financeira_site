@@ -161,15 +161,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .filtros button{font:600 14px Manrope,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .filtros button[aria-pressed=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.membro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;gap:14px;align-items:center}
+.membro{padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.membro .av{width:96px;height:96px;border-radius:50%;font-size:26px;box-shadow:0 8px 22px #154c4d2e}
 .av{flex:none;width:52px;height:52px;border-radius:12px;background:var(--petroleo);color:var(--lima);display:grid;place-items:center;font:700 18px Sora,sans-serif}
 .membro h3{font-size:16px}
 .membro p{font-size:14px;color:var(--muted);line-height:1.4;margin-top:3px}
-.membro .area-tag{font-size:12px;font-weight:700;color:var(--lima);margin-top:4px}
+.membro .area-tag{font-size:12px;font-weight:700;color:light-dark(#4f7d1f,var(--lima));margin-top:4px}
 .av img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .av{overflow:hidden}
 .av svg{width:62%;height:62%;opacity:.9;margin-top:18%}
-.membro .in{margin:0 0 0 auto;align-self:center;background:var(--bg2);color:var(--ink);width:36px;height:36px;flex:none}
+.membro .in{margin:0;background:var(--bg2);color:var(--ink);width:36px;height:36px;flex:none}
 .membro .in:hover{background:var(--lima);color:#0e2e2e}
 .sub{margin-top:8px}
 /* Alta gestão: cartões grandes */
@@ -185,12 +186,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .lider .in{background:var(--bg2);color:var(--ink)}
 /* Gestão: diretores por área */
 .diretores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:34px}
-.diretor{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--lima);border-radius:14px;padding:22px}
-.diretor .av{width:64px;height:64px;border-radius:50%;font-size:20px}
-.diretor .d-area{font-size:13px;font-weight:700;color:light-dark(#4f7d1f,var(--lima));margin-top:16px}
+.diretor{padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.diretor .av{width:120px;height:120px;border-radius:50%;font-size:32px;box-shadow:0 8px 24px #154c4d33}
+.diretor .d-area{font-size:12px;font-weight:700;color:light-dark(#4f7d1f,var(--lima));margin-top:16px;text-transform:uppercase;letter-spacing:.05em}
 .diretor h3{font-size:17px;margin-top:2px}
 .diretor p{font-size:14px;color:var(--muted);margin-top:4px}
-.diretor .in{background:var(--bg2);color:var(--ink);width:36px;height:36px}
+.diretor .in{background:var(--card);border:1px solid var(--line);color:var(--ink);width:36px;height:36px}
+@media(max-width:600px){.grid,.diretores{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.membro .av{width:84px;height:84px}.diretor .av{width:100px;height:100px}}
 
 /* O que fazemos */
 .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}

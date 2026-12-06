@@ -150,7 +150,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .objetivos span{color:var(--muted);font-size:15px}
 
 /* Início: planos para os membros (jornada) */
-.jornada{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.jornada{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
 .jornada::before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:linear-gradient(90deg,var(--petroleo),var(--lima))}
 .etapa{position:relative}
 .marco{width:44px;height:44px;border-radius:50%;background:var(--lima);color:#0e2e2e;display:grid;place-items:center;font:700 16px Sora,sans-serif;box-shadow:0 0 0 6px var(--bg);position:relative}
@@ -854,13 +854,20 @@ const objetivos = [  /* recomendado: 4 a 6 objetivos */
 
 /* --- Início: Planos para os membros (a jornada do membro, em etapas) --- */
 const planos = {
-  intro: "Escreva aqui como a Liga acompanha o membro, da entrada até o mercado."
+  intro: "Na Liga, o membro cresce em três etapas: aprende o básico do mercado, aplica esse conhecimento em projetos técnicos e, com destaque, passa a liderar novos projetos."
 };
-const jornada = [  /* recomendado: 4 etapas; "quando" é opcional (ex.: "1º semestre") */
-  {quando:"Etapa 1", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]},
-  {quando:"Etapa 2", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]},
-  {quando:"Etapa 3", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]},
-  {quando:"Etapa 4", nome:"Nome da etapa", itens:["O que o membro faz ou recebe", "Outro item"]}
+const jornada = [  /* "quando" é o rótulo acima do nome; "itens" são as características da etapa */
+  {quando:"Etapa 1", nome:"Ciclo Básico", itens:[
+    "Processo básico da Liga Financeira.",
+    "Os membros aprendem o básico do mercado financeiro.",
+    "Fazem uma apresentação e são promovidos a analistas."]},
+  {quando:"Etapa 2", nome:"Analista", itens:[
+    "Processo intermediário da Liga Financeira.",
+    "Os membros estudam e fazem projetos técnicos sobre finanças.",
+    "Podem fazer parte de um núcleo de estudos."]},
+  {quando:"Etapa 3", nome:"Diretor de Projeto", itens:[
+    "Os analistas de destaque nos projetos são promovidos a diretores de projeto.",
+    "Lideram novos projetos da Liga."]}
 ];
 const beneficios = ["Benefício 1", "Benefício 2", "Benefício 3", "Benefício 4", "Benefício 5"];
 

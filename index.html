@@ -53,6 +53,21 @@ header{position:sticky;top:0;z-index:10;background:var(--petroleo);color:#fff;bo
 .links a.on{box-shadow:inset 0 -2px 0 var(--lima)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
 
+/* Faixa de cotações */
+.cotacoes{background:#0f3a3b;color:#e8f1ee;border-bottom:1px solid #ffffff14;display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);min-height:42px;font-size:14px}
+.cotacoes[hidden]{display:none}
+.cot-trilho{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;flex:1;padding:9px 0}
+.cot-trilho::-webkit-scrollbar{display:none}
+.cot-lista{display:flex;gap:inherit;flex:none}
+.cot-trilho{align-items:center}
+.cot{display:flex;gap:8px;align-items:baseline;white-space:nowrap;flex:none}
+.cot b{font-weight:700;color:#fff}
+.cot span{font-variant-numeric:tabular-nums;color:#cfe2dd}
+.cot em{font-style:normal;font-weight:700;font-size:13px}
+.cot em.up{color:#9ad66a}.cot em.down{color:#ff8a7a}.cot em.flat{color:#a9c6c0}
+.cot-hora{flex:none;font-size:12px;color:#8fb0aa;white-space:nowrap}
+@media(max-width:600px){.cot-trilho{gap:20px}}
+
 /* Hero */
 .hero{background:var(--petroleo);color:#fff;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,620px)}
@@ -354,6 +369,10 @@ footer .brand{color:#fff}
 </header>
 
 <main>
+<!-- Faixa de cotações (só no Início). Dados em cotacoes.json, atualizado pelo GitHub Actions. -->
+<div class="cotacoes" data-page="inicio" id="cotacoes" hidden aria-label="Cotações do mercado">
+  <div class="cot-trilho"><div class="cot-lista" id="cot-itens"></div><span class="cot-hora" id="cot-hora"></span></div>
+</div>
 <section class="hero band" data-page="inicio">
   <div class="wrap">
     <div>
@@ -936,6 +955,25 @@ $("cal-prox").addEventListener("click", () => { if (mesSel < 11) { mesSel++; ren
 $("cal-grade").addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) renderCalendario(+b.dataset.ev); });
 renderCalendario();
 
+/* Faixa de cotações: lê cotacoes.json; se não houver dados, a faixa fica escondida */
+fetch("cotacoes.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  if (!d || !Array.isArray(d.itens) || !d.itens.length) return;
+  const nf = (v, c) => Number(v).toLocaleString("pt-BR", {minimumFractionDigits:c, maximumFractionDigits:c});
+  const fmtValor = i => i.fmt === "brl" ? "R$ " + nf(i.valor, 4) : i.fmt === "usd" ? "US$ " + nf(i.valor, 0) : nf(i.valor, 0) + " pts";
+  $("cot-itens").innerHTML = d.itens.map(i => {
+    const v = typeof i.var === "number" ? i.var : null;
+    const cls = v == null ? "flat" : v > 0 ? "up" : v < 0 ? "down" : "flat";
+    const txt = v == null ? "" : (v > 0 ? "▲ +" : v < 0 ? "▼ " : "") + nf(v, 2) + "%";
+    return `<div class="cot"><b>${esc(i.nome)}</b><span>${esc(fmtValor(i))}</span><em class="${cls}">${esc(txt)}</em></div>`;
+  }).join("");
+  const dt = new Date(d.atualizado);
+  $("cot-hora").textContent = d.exemplo ? "Dados de exemplo" :
+    "Atualizado " + dt.toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + " · " + (d.fonte || "");
+  $("cotacoes").dataset.ok = "1";
+  const pg = location.hash.slice(1);
+  $("cotacoes").hidden = paginas.includes(pg) && pg !== "inicio";
+});
+
 /* Início: missão, valores, objetivos e planos */
 $("missao-intro").textContent = missao.intro;
 $("missao-texto").textContent = missao.texto;
@@ -963,7 +1001,7 @@ const paginas = ["inicio","membros","atuacao","morning-call","calendario","conta
 const navLinks = [...document.querySelectorAll(".links a")];
 function mostrarPagina(){
   const atual = paginas.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
-  document.querySelectorAll("[data-page]").forEach(s => s.hidden = s.dataset.page !== atual);
+  document.querySelectorAll("[data-page]").forEach(s => s.hidden = s.dataset.page !== atual || (s.id === "cotacoes" && !s.dataset.ok));
   navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + atual));
   document.title = (atual === "inicio" ? "" : navLinks.find(a => a.getAttribute("href") === "#" + atual).textContent + " · ") + "Liga Financeira Facamp";
   window.scrollTo(0, 0);

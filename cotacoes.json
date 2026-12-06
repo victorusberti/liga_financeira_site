@@ -1,0 +1,7 @@
+{"atualizado": "2026-12-05T21:00+00:00", "fonte": "exemplo", "exemplo": true, "itens": [
+ {"nome": "Dólar", "valor": 5.4321, "var": -0.35, "fmt": "brl"},
+ {"nome": "Ibovespa", "valor": 158432, "var": 0.82, "fmt": "pts"},
+ {"nome": "Nasdaq", "valor": 21045.6, "var": 1.12, "fmt": "pts"},
+ {"nome": "NYSE", "valor": 20512.3, "var": -0.18, "fmt": "pts"},
+ {"nome": "Bitcoin", "valor": 97350, "var": 2.4, "fmt": "usd"}
+]}

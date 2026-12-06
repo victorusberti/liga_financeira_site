@@ -157,7 +157,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .galeria{background:var(--petroleo);color:#fff;overflow:hidden;padding-inline:0}
 .galeria .wrap{width:calc(100% - 2*max(5vw,16px))}
 .galeria h2{color:#fff}
-.gal-palco{position:relative;height:clamp(260px,42vw,500px);margin-top:34px;outline:none;touch-action:pan-y}
+.gal-palco{position:relative;height:clamp(260px,42vw,500px);margin-top:0;outline:none;touch-action:pan-y}
 .gal-trilho{position:absolute;inset:0}
 .gal-item{position:absolute;top:0;left:50%;height:100%;margin:0;border-radius:6px;overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;cursor:pointer;background:#0c2b2c}
 .gal-item img{height:100%;width:auto;display:block}
@@ -167,7 +167,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .gal-seta:hover{color:var(--lima)}
 .gal-seta.ant{left:max(3vw,8px)}.gal-seta.prox{right:max(3vw,8px)}
 .gal-legenda{text-align:center;margin-top:18px;color:#d9ebe6;font-size:15px;min-height:1.5em;padding-inline:16px}
-.gal-pontos{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.gal-legenda:empty{display:none}
+.gal-pontos{display:flex;justify-content:center;gap:8px;margin-top:22px}
 .gal-pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#ffffff55;cursor:pointer}
 .gal-pontos button[aria-current=true]{background:var(--lima);width:22px;border-radius:5px}
 @media(max-width:600px){.gal-seta{width:44px;height:44px}.gal-seta svg{width:32px;height:32px}}
@@ -467,10 +468,6 @@ footer .brand{color:#fff}
 
 <!-- Início, parte 2: galeria de fotos (carrossel) -->
 <section class="band galeria" data-page="inicio" id="sec-galeria" aria-roledescription="carrossel" aria-label="Galeria de fotos da Liga">
-  <div class="wrap">
-    <div class="tag">Galeria</div>
-    <h2>A Liga em fotos</h2>
-  </div>
   <div class="gal-palco" id="gal-palco" tabindex="0">
     <div class="gal-trilho" id="gal-trilho"></div>
     <button class="gal-seta ant" id="gal-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

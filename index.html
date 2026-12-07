@@ -76,7 +76,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 
 /* Hero */
 .hero{background:#0c2b2c;color:#fff;position:relative;overflow:hidden;isolation:isolate}
-.hero-fundo{position:absolute;inset:0;z-index:-1;background:url("fotos/capa.jpg") center/cover no-repeat;transform:scale(1.04);animation:aprox 18s ease-out both}
+.hero-fundo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-fundo .slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;animation:capaSlide 27s linear infinite;will-change:opacity,transform}
+.hero-fundo .slide:nth-child(1){animation-delay:-3s}.hero-fundo .slide:nth-child(2){animation-delay:6s}.hero-fundo .slide:nth-child(3){animation-delay:15s}
+@keyframes capaSlide{0%{opacity:0;transform:scale(1.02)}8%{opacity:1}33%{opacity:1}42%{opacity:0;transform:scale(1.07)}100%{opacity:0;transform:scale(1.07)}}
+.hero-fundo::before,.hero-fundo::after{z-index:2}
 .hero-fundo::before{content:"";position:absolute;inset:0;background:#154C4D;mix-blend-mode:color}
 .hero-fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 60% at 72% 50%,#7CB33B26 0%,transparent 70%),linear-gradient(90deg,#0c2b2ca6 0%,#0c2b2c40 50%,transparent 75%),linear-gradient(180deg,#0f3a3bb3 0%,#154C4D8c 40%,#154C4D99 70%,#0c2b2cd9 100%)}
 @keyframes aprox{from{transform:scale(1.12)}}
@@ -125,7 +129,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lima);outline-offse
 .bar{transform-origin:50% 100%;transform-box:fill-box;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}
 .bar:nth-child(2){animation-delay:.08s}.bar:nth-child(3){animation-delay:.16s}.bar:nth-child(4){animation-delay:.24s}.bar:nth-child(5){animation-delay:.32s}
 @keyframes sobe{from{transform:scaleY(0);opacity:0}}
-@media(prefers-reduced-motion:reduce){.bar,.hero-fundo{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.bar,.hero-fundo{animation:none}.hero-fundo .slide{animation:none}.hero-fundo .slide:first-child{opacity:1}html{scroll-behavior:auto}}
 
 /* Início / história */
 .historia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -457,7 +461,7 @@ footer .icones svg{width:30px;height:30px}
   <span class="cot-hora" id="cot-hora"></span>
 </div>
 <section class="hero band" data-page="inicio">
-  <div class="hero-fundo" aria-hidden="true"></div>
+  <div class="hero-fundo" aria-hidden="true"><div class="slide" style="background-image:url('fotos/capa-cps-1.jpg')"></div><div class="slide" style="background-image:url('fotos/capa-cps-2.jpg')"></div><div class="slide" style="background-image:url('fotos/capa-cps-3.jpg')"></div></div>
   <div class="wrap hero-grade">
     <div>
       <h1>Liga Financeira <span>Facamp</span></h1>

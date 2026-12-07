@@ -648,6 +648,22 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
 .linha.play::after{transform:scaleY(1);transition:transform 5.2s cubic-bezier(.45,.05,.35,1)}
 .mov .linha li.on>*{transition-duration:1s}
 @media(prefers-reduced-motion:reduce){.linha::after{transform:none}}
+
+/* v58: divisões entre as seções do Início e correção do modo escuro */
+/* Missão/Visão/Valores: sem escurecer no fim; borda nítida embaixo */
+.mvo{background:radial-gradient(120% 90% at 50% 0%,#1d5e5f 0%,#154C4D 55%,#134445 100%)}
+/* degradê de entrada: a cor da História se dissolve no verde da faixa */
+.mvo>.mvo-entrada{position:absolute;left:0;right:0;top:0;height:clamp(90px,14vw,170px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 40%,transparent 100%)}
+/* Planos: bloco próprio, com fundo e faixa lima no topo */
+#sec-planos{--fundo-sec:light-dark(#eef4f1,#113a3b);background:var(--fundo-sec);border-top:4px solid var(--lima);position:relative}
+#sec-planos .no .marco{box-shadow:0 0 0 8px var(--fundo-sec),0 10px 24px #0c2b2c26}
+#sec-planos .no.foco .marco{box-shadow:0 0 0 8px var(--fundo-sec),0 16px 34px #0c2b2c38}
+#sec-planos .etapa{border-top-color:light-dark(#cfe0da,#2a5f61)}
+/* modo escuro: círculos escuros com texto claro (antes ficava branco no branco) */
+.no .marco{background:light-dark(#fff,#0c2b2c);border-color:light-dark(var(--petroleo),var(--lima))}
+.no .marco b{color:light-dark(var(--petroleo),#fff)}
+.no.foco .marco{background:light-dark(var(--petroleo),var(--lima))}
+.no.foco .marco b{color:light-dark(#fff,#0c2b2c)}
 </style>
 </head>
 <body>
@@ -739,6 +755,7 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
 
 <!-- Início, parte 3: Missão, valores e objetivos (conteúdo vem do bloco de dados no fim do arquivo) -->
 <section class="mvo" data-page="inicio" id="sec-missao" aria-roledescription="carrossel" aria-label="Missão, visão e valores">
+  <div class="mvo-entrada" aria-hidden="true"></div>
   <svg class="mvo-marca" viewBox="40 30 360 390" aria-hidden="true"><use href="#logo"/></svg>
   <div class="mvo-palco" id="mvo-palco" tabindex="0"></div>
   <button type="button" class="mvo-seta ant" id="mvo-ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

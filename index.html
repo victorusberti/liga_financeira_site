@@ -754,7 +754,6 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
     <p class="lead" id="planos-intro"></p>
     <div class="arvore" id="arvore" aria-hidden="true"><svg class="arvore-linhas" id="arvore-linhas"></svg></div>
     <ol class="etapas" id="etapas"></ol>
-    <div class="bloco"><h3>O que o membro leva da Liga</h3><div class="beneficios" id="beneficios"></div></div>
   </div>
 </section>
 
@@ -1164,7 +1163,6 @@ const galeria = [  /* legenda é opcional: ex. "Visita à XP Inc. · 27/10/2026"
   {foto:"fotos/galeria/foto-09.jpg", legenda:""},
   {foto:"fotos/galeria/foto-10.jpg", legenda:""}
 ];
-const beneficios = ["Benefício 1", "Benefício 2", "Benefício 3", "Benefício 4", "Benefício 5"];
 
 /* --- Redes sociais (usadas no rodapé e na página de Contato): cole aqui os links reais --- */
 const redes = {
@@ -1420,7 +1418,6 @@ $("planos-intro").textContent = planos.intro;
   $("sec-planos").addEventListener("mouseleave", () => foco(null));
   document.fonts && document.fonts.ready.then(desenhar);
 })();
-$("beneficios").innerHTML = beneficios.map(b => `<span>${esc(b)}</span>`).join("");
 
 /* Galeria: carrossel com a foto ativa no centro e as vizinhas nas laterais */
 (() => {

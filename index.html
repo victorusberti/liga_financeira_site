@@ -620,7 +620,7 @@ footer .icones svg{width:30px;height:30px}
     <h2>Visitas externas</h2>
     <p class="lead">Visitas a empresas do mercado financeiro, fora da faculdade, com o objetivo de conhecer de perto as características do mercado.</p>
     <div class="videos" id="videos"></div>
-    <div class="bloco"><h3>Visitas realizadas</h3><div class="lista-visitas" id="lista-visitas"></div></div>
+    <div class="bloco"><h3>Visitas realizadas em 2026</h3><div class="lista-visitas" id="lista-visitas"></div></div>
   </div>
 </section>
 
@@ -1025,7 +1025,7 @@ $("videos").addEventListener("click", e => {
   if (ligar) { v.muted = false; v.play().catch(() => {}); b.innerHTML = icoSom; b.setAttribute("aria-pressed","true"); b.setAttribute("aria-label","Desativar som"); }
 });
 
-$("lista-visitas").innerHTML = visitas.map(v => `<div class="visita"><b>${esc(v.empresa)}</b><span>${esc(v.quando)}</span></div>`).join("");
+$("lista-visitas").innerHTML = visitas.map(v => `<div class="visita"><b>${esc(v.empresa)}</b></div>`).join("");
 
 /* Morning Call */
 $("mc-fontes").innerHTML = mcFontes.map(f => `<span>${esc(f)}</span>`).join("");

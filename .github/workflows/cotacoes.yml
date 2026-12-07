@@ -2,8 +2,8 @@ name: Atualizar cotações
 
 on:
   schedule:
-    - cron: "*/30 12-22 * * 1-5"   # a cada 30 min, 9h às 19h (Brasília), dias úteis
-    - cron: "0 */4 * * 0,6"        # fim de semana: a cada 4 h (só o bitcoin muda)
+    - cron: "7,37 12-22 * * 1-5"   # a cada 30 min (min. 7 e 37, fora do pico do GitHub), 9h às 19h (Brasília), dias úteis
+    - cron: "17 */4 * * 0,6"       # fim de semana: a cada 4 h (só o bitcoin muda)
   workflow_dispatch:                # permite rodar na mão pela aba Actions
 
 permissions:

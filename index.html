@@ -564,6 +564,84 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
 .mvo-pontos button[aria-current=true]{background-color:#fff;width:22px;border-radius:4px}
 @media(max-width:600px){.mvo{padding:64px 48px 72px;min-height:420px}.mvo-seta{width:44px;height:44px}.mvo-seta svg{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.mvo-slide,.mvo-slide h2,.mvo-slide p,.mvo-slide h2::after{transition:none}}
+
+/* ===== v50: planos da Liga em árvore (Trainee → Analista → Líder de projeto / Gestão) ===== */
+.arvore{position:relative;margin-top:44px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;row-gap:36px;align-items:center;justify-items:center;max-width:980px}
+.arvore-linhas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arvore-linhas path{fill:none;stroke:light-dark(var(--petroleo),#cfe2dd);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--suave);transition-delay:calc(.25s + var(--i)*.35s)}
+.arvore.vis .arvore-linhas path{stroke-dashoffset:0}
+.no{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;cursor:default}
+.no-1{grid-column:1;grid-row:1/3}.no-2{grid-column:2;grid-row:1/3}.no-3{grid-column:3;grid-row:1}.no-4{grid-column:3;grid-row:2}
+.no .marco{width:132px;height:132px;border-radius:50%;background:#fff;border:3px solid var(--petroleo);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 8px var(--bg),0 10px 24px #154c4d22;transition:transform .5s var(--suave),border-color .3s,box-shadow .5s var(--suave)}
+.no .marco img{width:100%;height:100%;object-fit:contain;padding:16px;box-sizing:border-box}
+.no-1 .marco img{padding:8px}
+.no .marco svg{width:58%;height:58%}
+.no b{font:600 17px Sora,sans-serif;color:light-dark(var(--petroleo),#fff)}
+.no.foco .marco{transform:scale(1.06);border-color:var(--lima);box-shadow:0 0 0 8px var(--bg),0 16px 34px #154c4d38}
+/* entrada: círculos aparecem em sequência, depois as linhas se desenham */
+.mov .no{opacity:0;scale:.85;transition:opacity .7s var(--suave),scale .7s var(--suave)}
+.mov .arvore.vis .no{opacity:1;scale:1}
+.mov .arvore.vis .no-2{transition-delay:.35s}.mov .arvore.vis .no-3{transition-delay:.9s}.mov .arvore.vis .no-4{transition-delay:1.1s}
+/* descrições */
+.etapas{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,36px)}
+.etapa{border-top:2px solid var(--line);padding-top:16px;transition:border-color .3s}
+.etapa .n{font:700 13px Sora,sans-serif;color:var(--verde-txt);letter-spacing:.06em}
+.etapa h3{margin-top:8px;font-size:20px}
+.etapa ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.etapa li+li{margin-top:4px}
+.etapa.foco{border-color:var(--lima)}
+@media(max-width:860px){.etapas{grid-template-columns:1fr 1fr;gap:28px 24px}}
+@media(max-width:600px){
+  .arvore{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;row-gap:44px;margin-inline:auto}
+  .no-1{grid-column:1/3;grid-row:1}.no-2{grid-column:1/3;grid-row:2}.no-3{grid-column:1;grid-row:3}.no-4{grid-column:2;grid-row:3}
+  .no .marco{width:104px;height:104px}.no b{font-size:15px}
+  .etapas{grid-template-columns:1fr;gap:24px}
+}
+@media(prefers-reduced-motion:reduce){.arvore-linhas path{transition:none}}
+
+/* v51: nome dentro do círculo, sem imagens */
+.no .marco{padding:14px;text-align:center}
+.no .marco b{font:600 17px/1.2 Sora,sans-serif;color:light-dark(var(--petroleo),#fff);transition:color .3s}
+.no-3 .marco b{font-size:16px}
+.no.foco .marco{background:var(--petroleo)}
+.no.foco .marco b{color:#fff}
+@media(max-width:600px){.no .marco b{font-size:15px}.no-3 .marco b{font-size:14px}}
+
+/* v52: retas do mesmo tamanho — Trainee→Analista = Analista→junção = junção→Líder/Gestão */
+.arvore{--reta:clamp(64px,8vw,110px);grid-template-columns:auto var(--reta) auto calc(var(--reta)*2) auto;justify-content:center;max-width:none}
+.no-1{grid-column:1}.no-2{grid-column:3}.no-3,.no-4{grid-column:5}
+@media(max-width:600px){
+  .arvore{--reta:40px;grid-template-columns:1fr 1fr;row-gap:var(--reta)}
+  .no-1,.no-2{grid-column:1/3}.no-3{grid-column:1}.no-4{grid-column:2}
+  .no-3,.no-4{margin-top:var(--reta)}
+}
+
+/* v53: degradê entre a capa (página 1) e a galeria (página 2), sem corte seco */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:42%;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0c2b2c00 0%,#0c2b2c99 45%,#0c2b2c 100%)}
+.galeria{background:linear-gradient(180deg,#0c2b2c 0%,#0f3839 30%,#154C4D 75%)}
+
+/* v54: linha do tempo real, com data em destaque */
+.linha .ano{display:block;font:700 13px Sora,sans-serif;font-style:normal;color:var(--verde-txt);letter-spacing:.04em;margin-bottom:2px}
+.linha b{font-size:17px}
+.linha span{display:block;margin-top:2px}
+.linha li:last-child{padding-bottom:0}
+.linha li:last-child::before{box-shadow:0 0 0 4px var(--bg),0 0 0 9px #7CB33B40}
+
+/* v55: linha do tempo que se desenha conforme a rolagem */
+.linha{position:relative;border-left:0;padding-left:2px}
+.linha::before,.linha::after{content:"";position:absolute;left:0;top:6px;bottom:0;width:2px;border-radius:2px}
+.linha::before{background:var(--line)}
+.linha::after{background:linear-gradient(180deg,var(--lima),light-dark(var(--petroleo),var(--lima)));transform-origin:top;transform:scaleY(var(--p,1));transition:transform .25s linear}
+.linha li::before{left:-5px;z-index:1}
+.mov .linha li::before{scale:0;transition:scale .6s cubic-bezier(.34,1.56,.64,1)}
+.mov .linha li>*{opacity:0;translate:-14px 0;transition:opacity .7s var(--suave),translate .8s var(--suave)}
+.mov .linha li>:nth-child(2){transition-delay:.06s}.mov .linha li>:nth-child(3){transition-delay:.12s}
+.mov .linha li.on::before{scale:1}
+.mov .linha li.on>*{opacity:1;translate:0 0}
+
+/* correção: ponto ativo da galeria virava um quadrado verde (o fundo ocupava a área de toque) */
+.gal-pontos button{background-clip:content-box!important}
+.gal-pontos button[aria-current=true]{border-radius:5px}
 </style>
 </head>
 <body>
@@ -638,16 +716,17 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
     <div class="texto">
       <div class="tag">Nossa história</div>
       <h2>De um grupo de estudos a uma liga que forma analistas</h2>
-      <p class="lead">A Liga Financeira Facamp começou com um grupo de alunos que queria levar o mercado financeiro para fora da sala de aula.</p>
+      <p class="lead">A Liga Financeira Facamp nasceu em agosto de 2016, criada por alunos que queriam levar o mercado financeiro para fora da sala de aula.</p>
       <p style="margin-top:18px">Hoje reunimos estudantes que se interessam por renda variável, valuation, modelagem e macroeconomia. Aqui você aprende nas nossas aulas, aplica o conteúdo analisando empresas reais e defende suas próprias teses de investimento.</p>
       <p>Queremos que cada membro, do primeiro ao último semestre, saia daqui pronto para os processos seletivos e para o dia a dia do mercado.</p>
-      <p class="exemplo">Texto provisório: substitua pela história real da Liga.</p>
     </div>
     <ol class="linha" aria-label="Linha do tempo">
-      <li><b>Ano de fundação</b><span>Fundação da Liga por um grupo de alunos de Economia.</span></li>
-      <li><b>Primeiro projeto</b><span>Primeira análise de empresa apresentada pelos membros.</span></li>
-      <li><b>Estruturação das áreas</b><span>Criação das diretorias e do programa de capacitação interna.</span></li>
-      <li><b>Hoje</b><span>Uma Liga ativa, com aulas, teses e processos seletivos frequentes.</span></li>
+      <li><em class="ano">2016</em><b>Fundação da Liga</b><span>Palestra de inauguração, em 25 de agosto.</span></li>
+      <li><em class="ano">2017</em><b>Semana Financeira</b><span>Em setembro, o primeiro grande evento da Liga, com a presença de Carol Paiffer, Renato Arakaki, Ernesto Tzirulnik e Heitor Ono.</span></li>
+      <li><em class="ano">2020</em><b>VC Challenge</b></li>
+      <li><em class="ano">2021</em><b>Finance Week</b><span>Com a presença de Gabriel Galípolo.</span></li>
+      <li><em class="ano">2024</em><b>Parceria com o Agibank</b></li>
+      <li><em class="ano">2026</em><b>Parceria com a Montblanc Capital</b></li>
     </ol>
   </div>
 </section>
@@ -667,7 +746,8 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
     <div class="tag">Para quem entra na Liga</div>
     <h2>Quais são os nossos planos para os membros?</h2>
     <p class="lead" id="planos-intro"></p>
-    <ol class="jornada" id="jornada"></ol>
+    <div class="arvore" id="arvore" aria-hidden="true"><svg class="arvore-linhas" id="arvore-linhas"></svg></div>
+    <ol class="etapas" id="etapas"></ol>
     <div class="bloco"><h3>O que o membro leva da Liga</h3><div class="beneficios" id="beneficios"></div></div>
   </div>
 </section>
@@ -1046,20 +1126,24 @@ const mvo = [
 
 /* --- Início: Planos para os membros (a jornada do membro, em etapas) --- */
 const planos = {
-  intro: "Quem entra na Liga cresce em três etapas: primeiro aprende o básico do mercado, depois aplica esse conhecimento em projetos técnicos e, quem se destaca, passa a liderar novos projetos."
+  intro: "Todo mundo começa como trainee. Depois de virar analista, cada membro segue o caminho que mais combina com ele: liderar projetos ou assumir a gestão da Liga."
 };
-const jornada = [  /* "quando" é o rótulo acima do nome; "itens" são as características da etapa */
-  {quando:"Etapa 1", nome:"Ciclo Básico", icone:"fotos/etapa-1.png?v=2", itens:[
+/* Etapas do diagrama, nesta ordem: 1 Trainee → 2 Analista → 3 Líder de projeto / 4 Gestão (as duas últimas saem do Analista). */
+const jornada = [
+  {nome:"Trainee", itens:[
     "É a porta de entrada da Liga.",
-    "Você aprende o básico do mercado financeiro.",
+    "No Ciclo Básico, você aprende o básico do mercado financeiro.",
     "No fim, faz uma apresentação e passa a ser analista."]},
-  {quando:"Etapa 2", nome:"Analista", icone:"fotos/etapa-2.png", itens:[
-    "É a etapa intermediária da Liga.",
+  {nome:"Analista", itens:[
     "Você estuda e desenvolve projetos técnicos de finanças.",
-    "Pode entrar em um núcleo de estudos."]},
-  {quando:"Etapa 3", nome:"Diretor de Projeto", icone:"fotos/etapa-3.png", itens:[
-    "Os analistas que se destacam nos projetos viram diretores de projeto.",
-    "A partir daí, lideram os novos projetos da Liga."]}
+    "Pode entrar em um núcleo de estudos.",
+    "Daqui, escolhe entre dois caminhos."]},
+  {nome:"Líder de projeto", itens:[
+    "Os analistas que se destacam nos projetos passam a liderá-los.",
+    "Coordenam um time e conduzem novos projetos da Liga."]},
+  {nome:"Gestão", itens:[
+    "Assume uma diretoria de área ou a alta gestão.",
+    "Cuida das aulas, da formação dos membros e dos rumos da Liga."]}
 ];
 /* --- Início: galeria de fotos (carrossel). Coloque as fotos em fotos/galeria/ e liste aqui, na ordem. --- */
 const galeria = [  /* legenda é opcional: ex. "Visita à XP Inc. · 27/10/2026" */
@@ -1297,8 +1381,39 @@ fetch("cotacoes.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).cat
   ir(0); auto();
 })();
 $("planos-intro").textContent = planos.intro;
-$("jornada").innerHTML = jornada.map((e,i) =>
-  `<li class="etapa"><div class="marco">${e.icone ? `<img src="${esc(e.icone)}" alt="${esc(e.nome)}">` : i+1}</div><div class="quando">${esc(e.quando)}</div><h3>${esc(e.nome)}</h3><ul>${e.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
+(() => {  /* diagrama da jornada: Trainee → Analista → Líder de projeto / Gestão */
+  const arv = $("arvore"), svg = $("arvore-linhas");
+  arv.insertAdjacentHTML("beforeend", jornada.map((e,i) =>
+    `<div class="no no-${i+1}" data-i="${i}"><div class="marco"><b>${esc(e.nome)}</b></div></div>`).join(""));
+  $("etapas").innerHTML = jornada.map((e,i) =>
+    `<li class="etapa" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><h3>${esc(e.nome)}</h3><ul>${e.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
+  const nos = [...arv.querySelectorAll(".no")];
+  function desenhar(){
+    const R = arv.getBoundingClientRect(); if (!R.width) return;
+    const c = nos.map(n => { const r = n.querySelector(".marco").getBoundingClientRect(), t = n.getBoundingClientRect(); return {x:r.left - R.left + r.width/2, y:r.top - R.top + r.height/2, r:r.width/2, fim:t.bottom - R.top}; });
+    const [a,b,l,g] = c, d = [];
+    const horiz = l.x - b.x > 40;  /* computador: ramos para a direita; celular: ramos para baixo */
+    if (horiz) {
+      d.push(`M${a.x+a.r} ${a.y}H${b.x-b.r}`);
+      const xm = (b.x + b.r + Math.min(l.x - l.r, g.x - g.r)) / 2;
+      d.push(`M${b.x+b.r} ${b.y}H${xm}V${l.y}H${l.x-l.r}`, `M${xm} ${b.y}V${g.y}H${g.x-g.r}`);
+    } else {
+      d.push(`M${a.x} ${a.fim}V${b.y-b.r}`);  /* no celular a linha sai de baixo do nome, sem cortar o texto */
+      const ym = (b.fim + Math.min(l.y - l.r, g.y - g.r)) / 2;
+      d.push(`M${b.x} ${b.fim}V${ym}H${l.x}V${l.y-l.r}`, `M${b.x} ${ym}H${g.x}V${g.y-g.r}`);
+    }
+    svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
+    svg.innerHTML = d.map((p,i) => `<path d="${p}" pathLength="1" style="--i:${i}"/>`).join("");
+  }
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { desenhar(); requestAnimationFrame(() => arv.classList.add("vis")); } else if (!arv.offsetParent) arv.classList.remove("vis"); }), {threshold:.3}).observe(arv);
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(desenhar, 80); });
+  addEventListener("hashchange", () => { arv.classList.remove("vis"); setTimeout(desenhar, 60); });
+  /* passar o mouse numa etapa destaca o círculo e a descrição correspondentes */
+  const foco = i => document.querySelectorAll("#sec-planos [data-i]").forEach(el => el.classList.toggle("foco", el.dataset.i === i));
+  $("sec-planos").addEventListener("mouseover", e => { const el = e.target.closest("[data-i]"); foco(el ? el.dataset.i : null); });
+  $("sec-planos").addEventListener("mouseleave", () => foco(null));
+  document.fonts && document.fonts.ready.then(desenhar);
+})();
 $("beneficios").innerHTML = beneficios.map(b => `<span>${esc(b)}</span>`).join("");
 
 /* Galeria: carrossel com a foto ativa no centro e as vizinhas nas laterais */
@@ -1376,7 +1491,7 @@ function mostrarPagina(){
 /* Movimento: troca de página com fade (View Transitions) e elementos que surgem ao rolar. */
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const trocarPagina = () => (!calmo && document.startViewTransition) ? document.startViewTransition(mostrarPagina) : mostrarPagina();
-const gruposMov = ".pilares,.valores,.objetivos,.jornada,.beneficios,.alta,.diretores,.grid,.projetos,.topicos";
+const gruposMov = ".pilares,.valores,.objetivos,.etapas,.beneficios,.alta,.diretores,.grid,.projetos,.topicos";
 const obsRv = new IntersectionObserver(ents => ents.forEach(e => { if (e.isIntersecting) e.target.classList.add("vis"); }), {rootMargin: "0px 0px -8% 0px"});
 function prepararMovimento(){
   if (calmo) return;
@@ -1397,6 +1512,24 @@ const fecharMenu = () => { topo.classList.remove("aberto"); document.body.classL
 menuBtn.addEventListener("click", () => { const a = !topo.classList.contains("aberto"); topo.classList.toggle("aberto", a); document.body.classList.toggle("menu-aberto", a); menuBtn.setAttribute("aria-expanded", a); menuBtn.setAttribute("aria-label", a ? "Fechar menu" : "Abrir menu"); });
 $("menu").addEventListener("click", e => { if (e.target.closest("a")) fecharMenu(); });
 addEventListener("keydown", e => { if (e.key === "Escape") fecharMenu(); });
+/* Linha do tempo da história: a linha cresce com a rolagem e cada marco aparece quando ela chega nele */
+(() => {
+  const linha = document.querySelector(".linha"); if (!linha || calmo) return;
+  const marcos = [...linha.children];
+  let pedido = false;
+  const atualizar = () => {
+    pedido = false;
+    const r = linha.getBoundingClientRect(); if (!r.height) return;
+    const fimPagina = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const p = fimPagina ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.72 - r.top) / r.height));
+    linha.style.setProperty("--p", p.toFixed(3));
+    marcos.forEach(li => li.classList.toggle("on", li.offsetTop + 8 <= p * r.height + 2));
+  };
+  const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
+  addEventListener("scroll", agendar, {passive:true}); addEventListener("resize", agendar);
+  addEventListener("hashchange", () => setTimeout(atualizar, 80));
+  atualizar();
+})();
 window.addEventListener("hashchange", trocarPagina);
 mostrarPagina();
 prepararMovimento();

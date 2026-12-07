@@ -420,6 +420,150 @@ footer .icones svg{width:30px;height:30px}
   .ev .tipo{grid-column:2;justify-self:start}
   .dia{font-size:24px}
 }
+
+/* ===== Movimento (v45): transições fluidas ===== */
+:root{--suave:cubic-bezier(.22,1,.36,1)}
+/* cabeçalho fica parado durante a troca de página */
+header{view-transition-name:topo;transition:box-shadow .4s var(--suave)}
+header.rolou{box-shadow:0 8px 28px #0c2b2c40}
+::view-transition-old(root){animation:vtSai .22s ease-in both}
+::view-transition-new(root){animation:vtEntra .55s var(--suave) .12s both}
+@keyframes vtSai{to{opacity:0}}
+@keyframes vtEntra{from{opacity:0;translate:0 14px}}
+/* menu: sublinhado lima que desliza */
+.links a{position:relative;transition:background .3s var(--suave),opacity .3s}
+.links a.on{box-shadow:none}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--lima);transform:scaleX(0);transition:transform .45s var(--suave)}
+.links a.on::after,.links a:hover::after{transform:scaleX(1)}
+.links a:hover:not(.on)::after{opacity:.5}
+/* botões e cards */
+.btn{transition:transform .35s var(--suave),box-shadow .35s var(--suave),filter .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.hero .btn.p:hover{box-shadow:0 12px 30px #7CB33B66}
+.valor,.pilar,.topico,.proj,.passo{transition:transform .45s var(--suave),box-shadow .45s var(--suave)}
+.valor:hover,.pilar:hover,.topico:hover,.proj:hover,.passo:hover{transform:translateY(-4px);box-shadow:0 16px 36px #154c4d22}
+.membro .av,.lider .av,.diretor .av{transition:transform .5s var(--suave),box-shadow .5s var(--suave)}
+.membro:hover .av,.lider:hover .av,.diretor:hover .av{transform:scale(1.05);box-shadow:0 14px 30px #154c4d40}
+/* entrada da capa (reinicia sempre que a página aparece) */
+.hero h1,.hero p,.hero .ctas,.equipe-texto>*,.mc-capa-texto>*{animation:surge 1s var(--suave) both}
+.hero h1{animation-delay:.05s}.hero p{animation-delay:.18s}.hero .ctas{animation-delay:.3s}
+.equipe-texto>:nth-child(2),.mc-capa-texto>:nth-child(2){animation-delay:.12s}
+.equipe-texto>:nth-child(3),.mc-capa-texto>:nth-child(3){animation-delay:.24s}
+.art{animation:surgeLogo 1.3s var(--suave) .1s both}
+@keyframes surge{from{opacity:0;translate:0 22px}}
+@keyframes surgeLogo{from{opacity:0;scale:.94}}
+/* elementos surgindo ao rolar */
+.mov .rv{opacity:0;translate:0 26px;transition:opacity .8s var(--suave),translate .8s var(--suave);transition-delay:var(--d,0s)}
+.mov .rv.vis{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .hero h1,.hero p,.hero .ctas,.equipe-texto>*,.mc-capa-texto>*,.art{animation:none}
+  .btn:hover,.valor:hover,.pilar:hover,.topico:hover,.proj:hover,.passo:hover,.membro:hover .av,.lider:hover .av,.diretor:hover .av{transform:none}
+}
+
+/* ===== Revisão de design (v47): acessibilidade e acabamento ===== */
+/* rótulos lima em fundo claro ficavam com contraste baixo (2,3:1); verde mais escuro no claro, lima no escuro */
+.band .tag,.mc-capa .tag{color:light-dark(#4a7a1c,var(--lima))}
+.visitas .tag,.contato .tag,.proj .tag,.hero .tag,.missao .tag{color:#a6d96b}
+.cal-meses button .n{color:light-dark(#4a7a1c,var(--lima))}
+.cal-meses button[aria-selected=true] .n{color:#a6d96b}
+.contato .mail{color:#a6d96b}
+/* área de toque maior nos pontos da galeria e nos links do rodapé */
+.gal-pontos{gap:0}
+.gal-pontos button{box-sizing:content-box;background-clip:content-box;padding:12px 5px}
+.gal-pontos button[aria-current=true]{width:22px}
+.rodape-links a{display:inline-block;padding:6px 0}
+/* página de Contato sem faixa branca antes do rodapé */
+body:has(.contato:not([hidden])){background:var(--petroleo)}
+/* celular: indica que o menu rola para o lado */
+
+/* ===== v48: menos "cara de blocos" — tipografia, numeração e divisórias no lugar de cards ===== */
+:root{--verde-txt:light-dark(#4a7a1c,var(--lima));--regua:light-dark(var(--petroleo),#cfe2dd)}
+/* Missão: frase de destaque, sem caixa */
+.missao{background:none;color:inherit;border-radius:0;padding:4px 0 4px clamp(20px,3vw,32px);border-left:4px solid var(--lima);grid-template-columns:1fr;margin-top:34px}
+.missao svg{display:none}
+.missao .tag{color:var(--verde-txt)}
+.missao p{font:600 clamp(24px,3.2vw,36px)/1.25 Sora,sans-serif;color:light-dark(var(--petroleo),#fff);letter-spacing:-.01em;max-width:30ch}
+/* Valores: colunas numeradas com régua no topo */
+.valores{gap:0 clamp(20px,3vw,40px)}
+.valor{background:none;border:0;border-top:2px solid var(--regua);border-radius:0;padding:16px 0 8px}
+.valor .n{display:block;font:700 13px Sora,sans-serif;color:var(--verde-txt);letter-spacing:.06em;margin-bottom:14px}
+.valor b{font-size:20px}
+/* Três frentes: numeral grande, régua grossa, sem caixa */
+.pilares{gap:clamp(24px,4vw,56px)}
+.pilar{background:none;border:0;border-top:3px solid var(--regua);border-radius:0;padding:22px 0 0}
+.pilar::after{display:none}
+.pilar .num{width:auto;height:auto;background:none;border-radius:0;display:block;font:700 clamp(52px,6vw,76px)/.9 Sora,sans-serif;color:var(--verde-txt);letter-spacing:-.04em}
+.pilar h3{font-size:24px;margin-top:14px}
+.pilar button{color:light-dark(var(--petroleo),var(--lima));display:inline-flex;gap:6px;align-items:center}
+.pilar button span{transition:translate .35s var(--suave)}
+.pilar button:hover{text-decoration:none}.pilar button:hover span{translate:4px 0}
+/* Tópicos das aulas: lista com divisórias */
+.aulas-grade .topicos{gap:0 clamp(20px,3vw,40px)}
+.topico{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px}
+.topico .n{font:700 13px Sora,sans-serif;color:var(--verde-txt);padding-top:3px}
+.topico b{font-size:17px}
+.topico p{font-size:15px}
+/* Projetos: linhas numeradas, como um índice */
+.projetos{display:block;margin-top:36px;border-bottom:1px solid var(--line)}
+.proj{background:none;color:inherit;border-radius:0;padding:22px 8px;border-top:1px solid var(--line);display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.3fr);gap:8px 24px;align-items:baseline;transition:background .4s var(--suave),padding .4s var(--suave)}
+.proj .n{font:700 clamp(30px,3vw,40px)/1 Sora,sans-serif;color:var(--verde-txt);letter-spacing:-.03em}
+.proj h3{font-size:clamp(19px,2vw,23px);color:light-dark(var(--petroleo),#fff)}
+.proj p{color:var(--muted);margin:0;font-size:16px}
+.proj:hover{background:var(--bg2);padding-left:18px}
+@media(max-width:760px){.proj{grid-template-columns:56px minmax(0,1fr)}.proj p{grid-column:2}}
+/* sem "levantar" cards: o movimento agora é sutil */
+.valor:hover,.pilar:hover,.topico:hover,.proj:hover{transform:none;box-shadow:none}
+/* Contatos: colunas com régua, sem caixa */
+.gestor{background:none;border:0;border-top:2px solid #ffffff40;border-radius:0;padding:18px 0 0}
+.gestor h3{font-size:21px}
+/* ===== Menu ☰ no celular ===== */
+.menu-btn{display:none}
+@media(max-width:760px){
+  .nav{flex-wrap:nowrap;justify-content:space-between}
+  .brand b{display:inline}
+  .menu-btn{display:grid;gap:5px;place-content:center;width:46px;height:46px;margin-left:auto;border:0;border-radius:10px;background:#ffffff12;cursor:pointer;position:relative;z-index:12}
+  .menu-btn span{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .4s var(--suave),opacity .3s}
+  header.aberto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.aberto .menu-btn span:nth-child(2){opacity:0}
+  header.aberto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .links{position:fixed;inset:0;z-index:11;margin:0;width:auto;background:var(--petroleo);flex-direction:column;justify-content:center;gap:6px;padding:80px max(8vw,24px) 40px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s var(--suave),visibility 0s .35s}
+  header.aberto .links{opacity:1;visibility:visible;transition:opacity .35s var(--suave)}
+  .links a{font:600 28px/1.2 Sora,sans-serif;padding:12px 0;opacity:.9;background:none!important;translate:0 14px;transition:translate .6s var(--suave),opacity .3s}
+  header.aberto .links a{translate:0 0}
+  header.aberto .links a:nth-child(2){transition-delay:.04s}header.aberto .links a:nth-child(3){transition-delay:.08s}header.aberto .links a:nth-child(4){transition-delay:.12s}header.aberto .links a:nth-child(5){transition-delay:.16s}header.aberto .links a:nth-child(6){transition-delay:.2s}
+  .links a::after{left:0;right:auto;width:40px;bottom:6px}
+  .links a.on{color:var(--lima)}
+  body.menu-aberto{overflow:hidden}
+  .brand{position:relative;z-index:12}
+}
+@media(max-width:380px){.brand b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.links a,.links,.menu-btn span,.proj{transition:none}}
+
+/* ===== v49: Missão, valores e objetivos em carrossel de tela cheia ===== */
+.mvo{position:relative;overflow:hidden;isolation:isolate;color:#fff;min-height:min(72vh,540px);display:grid;place-items:center;padding:clamp(56px,8vw,96px) clamp(64px,10vw,140px);
+  background:radial-gradient(120% 90% at 50% 0%,#1d5e5f 0%,#154C4D 45%,#0c2b2c 100%)}
+.mvo::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 120px)}
+.mvo-marca{position:absolute;right:-6%;bottom:-18%;width:min(60vw,620px);height:auto;color:#fff;opacity:.045;z-index:-1;pointer-events:none}
+.mvo-palco{display:grid;width:100%;max-width:760px;outline:none}
+.mvo-slide{grid-area:1/1;text-align:center;align-self:center;opacity:0;visibility:hidden;transition:opacity .9s var(--suave),visibility 0s .9s}
+.mvo-slide.ativo{opacity:1;visibility:visible;transition:opacity .9s var(--suave)}
+.mvo-slide h2{color:#fff;font-weight:500;font-size:clamp(46px,7vw,84px);letter-spacing:-.02em;line-height:1}
+.mvo-slide p{font-size:clamp(18px,2vw,22px);line-height:1.5;color:#e4f0ec;margin:20px auto 0;max-width:46ch}
+.mvo-slide h2,.mvo-slide p{translate:0 18px;transition:translate 1s var(--suave)}
+.mvo-slide p{transition-delay:.08s}
+.mvo-slide.ativo h2,.mvo-slide.ativo p{translate:0 0}
+.mvo-slide h2::after{content:"";display:block;width:48px;height:3px;border-radius:2px;background:var(--lima);margin:18px auto 0;scale:0 1;transition:scale .9s var(--suave) .2s}
+.mvo-slide.ativo h2::after{scale:1 1}
+.mvo-seta{position:absolute;top:50%;translate:0 -50%;width:56px;height:56px;display:grid;place-items:center;border:0;background:none;color:#ffffffcc;cursor:pointer;transition:color .3s,translate .4s var(--suave)}
+.mvo-seta svg{width:34px;height:34px}
+.mvo-seta.ant{left:clamp(4px,3vw,48px)}.mvo-seta.prox{right:clamp(4px,3vw,48px)}
+.mvo-seta:hover{color:var(--lima)}.mvo-seta.ant:hover{translate:-4px -50%}.mvo-seta.prox:hover{translate:4px -50%}
+.mvo-pontos{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center}
+.mvo-pontos button{box-sizing:content-box;width:7px;height:7px;padding:12px 6px;background:#ffffff59;background-clip:content-box;border:0;border-radius:50%;cursor:pointer;transition:width .4s var(--suave),background-color .3s}
+.mvo-pontos button[aria-current=true]{background-color:#fff;width:22px;border-radius:4px}
+@media(max-width:600px){.mvo{padding:64px 48px 72px;min-height:420px}.mvo-seta{width:44px;height:44px}.mvo-seta svg{width:26px;height:26px}}
+@media(prefers-reduced-motion:reduce){.mvo-slide,.mvo-slide h2,.mvo-slide p,.mvo-slide h2::after{transition:none}}
 </style>
 </head>
 <body>
@@ -443,7 +587,8 @@ footer .icones svg{width:30px;height:30px}
       <svg viewBox="40 30 360 390" style="color:#fff"><use href="#logo"/></svg>
       <b>Liga Financeira Facamp</b>
     </a>
-    <div class="links">
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <div class="links" id="menu">
       <a href="#inicio">Início</a>
       <a href="#membros">Membros</a>
       <a href="#atuacao">O que fazemos</a>
@@ -465,7 +610,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap hero-grade">
     <div>
       <h1>Liga Financeira <span>Facamp</span></h1>
-      <p>A entidade estudantil da FACAMP para quem quer viver o mercado financeiro na prática: análise de empresas, teses de investimento, modelagem e macroeconomia, construídas por alunos para alunos.</p>
+      <p>Somos alunos da FACAMP que gostam de mercado financeiro e decidiram aprender fazendo: analisamos empresas, montamos teses de investimento, construímos modelos e discutimos macroeconomia. Tudo feito por alunos, para alunos.</p>
       <div class="ctas">
         <a class="btn p" href="#atuacao">O que nós fazemos?</a>
         <a class="btn s" href="#calendario">Agenda da liga</a>
@@ -493,33 +638,27 @@ footer .icones svg{width:30px;height:30px}
     <div class="texto">
       <div class="tag">Nossa história</div>
       <h2>De um grupo de estudos a uma liga que forma analistas</h2>
-      <p class="lead">A Liga Financeira Facamp nasceu da vontade de alunos de levar o mercado financeiro para além da sala de aula.</p>
-      <p style="margin-top:18px">Hoje, reunimos estudantes interessados em renda variável, valuation, modelagem e macroeconomia. Os membros aprendem em aulas internas, aplicam o conteúdo em análises de empresas reais e apresentam suas próprias teses de investimento.</p>
-      <p>Nosso compromisso é preparar cada integrante, do primeiro semestre ao último, para os processos seletivos e para o dia a dia do mercado.</p>
+      <p class="lead">A Liga Financeira Facamp começou com um grupo de alunos que queria levar o mercado financeiro para fora da sala de aula.</p>
+      <p style="margin-top:18px">Hoje reunimos estudantes que se interessam por renda variável, valuation, modelagem e macroeconomia. Aqui você aprende nas nossas aulas, aplica o conteúdo analisando empresas reais e defende suas próprias teses de investimento.</p>
+      <p>Queremos que cada membro, do primeiro ao último semestre, saia daqui pronto para os processos seletivos e para o dia a dia do mercado.</p>
       <p class="exemplo">Texto provisório: substitua pela história real da Liga.</p>
     </div>
     <ol class="linha" aria-label="Linha do tempo">
       <li><b>Ano de fundação</b><span>Fundação da Liga por um grupo de alunos de Economia.</span></li>
       <li><b>Primeiro projeto</b><span>Primeira análise de empresa apresentada pelos membros.</span></li>
       <li><b>Estruturação das áreas</b><span>Criação das diretorias e do programa de capacitação interna.</span></li>
-      <li><b>Hoje</b><span>Liga ativa, com aulas, teses e processo seletivo recorrente.</span></li>
+      <li><b>Hoje</b><span>Uma Liga ativa, com aulas, teses e processos seletivos frequentes.</span></li>
     </ol>
   </div>
 </section>
 
 <!-- Início, parte 3: Missão, valores e objetivos (conteúdo vem do bloco de dados no fim do arquivo) -->
-<section class="band alt" data-page="inicio" id="sec-missao">
-  <div class="wrap">
-    <div class="tag">Quem somos</div>
-    <h2>Missão, valores e objetivos</h2>
-    <p class="lead" id="missao-intro"></p>
-    <div class="missao">
-      <svg viewBox="40 30 360 390" style="color:#e9f3ef" aria-hidden="true"><use href="#logo"/></svg>
-      <div><div class="tag">Nossa missão</div><p id="missao-texto"></p></div>
-    </div>
-    <div class="bloco"><h3>Nossos valores</h3><div class="valores" id="valores"></div></div>
-    <div class="bloco"><h3>Nossos objetivos</h3><ul class="objetivos" id="objetivos"></ul></div>
-  </div>
+<section class="mvo" data-page="inicio" id="sec-missao" aria-roledescription="carrossel" aria-label="Missão, visão e valores">
+  <svg class="mvo-marca" viewBox="40 30 360 390" aria-hidden="true"><use href="#logo"/></svg>
+  <div class="mvo-palco" id="mvo-palco" tabindex="0"></div>
+  <button type="button" class="mvo-seta ant" id="mvo-ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" class="mvo-seta prox" id="mvo-prox" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="mvo-pontos" id="mvo-pontos"></div>
 </section>
 
 <!-- Início, parte 4: Planos para os membros -->
@@ -539,14 +678,14 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap equipe-texto">
     <div class="tag">Quem faz a Liga</div>
     <h1>Membros</h1>
-    <p>Alunos da FACAMP que estudam, analisam e vivem o mercado financeiro juntos.</p>
+    <p>As pessoas por trás da Liga: alunos da FACAMP que estudam, analisam e vivem o mercado financeiro juntos.</p>
   </div>
 </section>
 
 <section class="band" data-page="membros">
   <div class="wrap">
     <h2 class="sub" style="font-size:clamp(24px,3vw,30px);margin-top:0">Alta Gestão</h2>
-    <p class="lead">Presidência, vice-presidência e secretaria-geral: quem conduz a Liga e responde por ela.</p>
+    <p class="lead">Quem conduz a Liga no dia a dia e responde por ela: presidência, vice-presidência e secretaria-geral.</p>
     <div class="alta" id="alta"></div>
   </div>
 </section>
@@ -556,7 +695,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Diretorias</div>
     <h2>Gestão</h2>
-    <p class="lead">Os diretores de cada área, responsáveis pelas aulas, pelos projetos e pela formação dos analistas.</p>
+    <p class="lead">Cada área tem a sua diretoria, que cuida das aulas, dos projetos e da formação dos analistas.</p>
     <div class="diretores" id="diretores"></div>
   </div>
 </section>
@@ -566,7 +705,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Equipe</div>
     <h2>Analistas e membros</h2>
-    <p class="lead">Quem faz os projetos acontecerem em cada área. Filtre por área para encontrar quem procura.</p>
+    <p class="lead">É quem coloca os projetos de pé em cada área. Use o filtro para achar alguém de uma área específica.</p>
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar por área"></div>
     <div class="grid" id="lista"></div>
     <p class="exemplo">Nomes provisórios: me envie a lista com nome, cargo e área de cada pessoa.</p>
@@ -589,7 +728,7 @@ footer .icones svg{width:30px;height:30px}
 
 <section class="band" data-page="atuacao">
   <div class="wrap">
-    <p class="lead" style="margin-top:0">A formação na Liga segue três frentes que se complementam: primeiro a teoria, depois a prática e, por fim, o contato direto com o mercado.</p>
+    <p class="lead" style="margin-top:0">A formação na Liga tem três frentes, uma puxando a outra: primeiro você aprende a teoria, depois coloca em prática e, por fim, vê de perto como o mercado funciona.</p>
     <div class="pilares" id="pilares"></div>
   </div>
 </section>
@@ -599,7 +738,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Frente 1 · Teoria</div>
     <h2>Aulas teóricas</h2>
-    <p class="lead">Aulas dentro da faculdade com o objetivo de preparar os membros com o conhecimento teórico do mercado financeiro.</p>
+    <p class="lead">Antes de analisar uma empresa, é preciso entender como o mercado funciona. Por isso, as aulas acontecem na própria FACAMP e cobrem a base teórica que todo analista precisa ter.</p>
     <div class="aulas-grade">
       <figure class="aulas-fig"><div class="aulas-video"><video src="videos/aulas.mp4?v=2" poster="videos/aulas.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de uma aula da Liga"></video></div><figcaption>Aula de Corporate Banking na FACAMP</figcaption></figure>
       <div class="topicos" id="aulas"></div>
@@ -612,7 +751,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Frente 2 · Prática</div>
     <h2>Projetos práticos</h2>
-    <p class="lead">Projetos que utilizam, na sua execução, o conhecimento desenvolvido nas aulas teóricas.</p>
+    <p class="lead">É aqui que a teoria vira trabalho de verdade. Nos projetos, os membros usam o que aprenderam nas aulas para avaliar empresas, montar carteiras e resolver cases.</p>
     <div class="projetos" id="projetos"></div>
   </div>
 </section>
@@ -622,7 +761,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Frente 3 · Mercado</div>
     <h2>Visitas externas</h2>
-    <p class="lead">Visitas a empresas do mercado financeiro, fora da faculdade, com o objetivo de conhecer de perto as características do mercado.</p>
+    <p class="lead">Saímos da faculdade para conhecer por dentro empresas do mercado financeiro e ver de perto como é o dia a dia de quem trabalha nelas.</p>
     <div class="videos" id="videos"></div>
     <div class="bloco"><h3>Visitas realizadas em 2026</h3><div class="lista-visitas" id="lista-visitas"></div></div>
   </div>
@@ -634,15 +773,15 @@ footer .icones svg{width:30px;height:30px}
   <div class="mc-capa-texto">
     <div class="tag">Resumo diário do mercado</div>
     <h1>Nota Diária <span class="mc-sub">| Liga Financeira</span></h1>
-    <p>Os Morning Calls das principais casas de análise, reunidos em um só arquivo todo dia útil, antes da abertura.</p>
+    <p>Os Morning Calls das principais casas de análise, reunidos em um só arquivo, todo dia útil antes da abertura do mercado.</p>
   </div>
 </section>
 
 <section class="band" data-page="morning-call">
   <div class="wrap mc-intro">
     <div>
-      <p class="lead" style="margin-top:0">A Nota Diária da Liga é um resumo diário do que aconteceu no mercado, feito a partir das fontes usadas no nosso plug-in: os Morning Calls das principais casas de análise do país.</p>
-      <p style="margin-top:14px">Em vez de ler vários relatórios, o membro encontra em um só arquivo o que cada casa destacou, o que elas têm em comum e onde discordam.</p>
+      <p class="lead" style="margin-top:0">A Nota Diária é o resumo que a Liga prepara toda manhã com o que importa no mercado. A base são os Morning Calls das principais casas de análise do país.</p>
+      <p style="margin-top:14px">Em vez de abrir vários relatórios, você lê um arquivo só e já sabe o que cada casa destacou, onde elas concordam e onde discordam.</p>
       <div class="fontes" id="mc-fontes"></div>
     </div>
     <ol class="mc-conteudo" aria-label="O que tem em cada edição">
@@ -659,7 +798,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Edições anteriores</div>
     <h2>Acervo</h2>
-    <p class="lead">Todas as edições, da mais recente para a mais antiga. Clique para abrir o arquivo.</p>
+    <p class="lead">Todas as edições, da mais recente para a mais antiga. É só clicar para abrir.</p>
     <div class="acervo-filtro">
       <label for="mc-mes">Mês</label>
       <select id="mc-mes"></select>
@@ -673,7 +812,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Agenda dos membros</div>
     <h1 class="t">Calendário 2027</h1>
-    <p class="lead">Aulas, projetos, palestras, conexões e processo seletivo da Liga, mês a mês. Escolha o mês e filtre pelo tipo de atividade.</p>
+    <p class="lead">Tudo o que acontece na Liga ao longo do ano: aulas, projetos, palestras, conexões e processo seletivo. Escolha o mês e filtre pelo tipo de atividade que te interessa.</p>
     <div class="cal-meses" id="cal-meses" role="tablist" aria-label="Meses de 2027"></div>
     <div class="cal-tipos" id="cal-tipos" role="group" aria-label="Filtrar por tipo"></div>
     <div class="cal-box">
@@ -694,7 +833,7 @@ footer .icones svg{width:30px;height:30px}
   <div class="wrap">
     <div class="tag">Fale com a gente</div>
     <h1 class="t">Contato</h1>
-    <p class="lead">Dúvidas sobre a Liga, o processo seletivo ou parcerias? Fale direto com um dos nossos gestores.</p>
+    <p class="lead">Quer saber mais sobre a Liga, tirar dúvidas sobre o processo seletivo ou propor uma parceria? Fale direto com um dos nossos gestores.</p>
     <div class="gestores" id="gestores"></div>
     <div class="redes">
       <a class="app" id="btn-instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram da Liga Financeira Facamp" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
@@ -768,23 +907,23 @@ const equipe = [  /* cargo: "Analista" ou "Membro" */
 
 /* --- O que fazemos --- */
 const pilares = [
-  {nome:"Aulas teóricas",      alvo:"sec-aulas",    txt:"Aulas dentro da faculdade para preparar os membros com o conhecimento teórico do mercado financeiro."},
-  {nome:"Projetos práticos",   alvo:"sec-projetos", txt:"Projetos que colocam em prática o conhecimento desenvolvido nas aulas teóricas."},
-  {nome:"Visitas externas",    alvo:"sec-visitas",  txt:"Visitas a empresas do mercado financeiro para conhecer de perto como o mercado funciona."}
+  {nome:"Aulas teóricas",      alvo:"sec-aulas",    txt:"Aulas na própria FACAMP para construir a base teórica do mercado financeiro."},
+  {nome:"Projetos práticos",   alvo:"sec-projetos", txt:"Projetos em que você usa, na prática, o que aprendeu nas aulas."},
+  {nome:"Visitas externas",    alvo:"sec-visitas",  txt:"Visitas a empresas do mercado financeiro para ver de perto como tudo funciona."}
 ];
 const aulas = [
-  {nome:"Análise fundamentalista", txt:"Leitura de demonstrativos financeiros e dos fundamentos que determinam o valor de uma empresa."},
+  {nome:"Análise fundamentalista", txt:"Como ler os demonstrativos financeiros e entender os fundamentos que definem o valor de uma empresa."},
   {nome:"Renda fixa",              txt:"Títulos públicos e privados, taxas, curva de juros e precificação."},
-  {nome:"Renda variável",          txt:"Funcionamento da bolsa, ações, múltiplos e estratégias de investimento."},
+  {nome:"Renda variável",          txt:"Como a bolsa funciona, ações, múltiplos e estratégias de investimento."},
   {nome:"Macroeconomia",           txt:"Juros, inflação, câmbio, política monetária e fiscal, e seus efeitos sobre os ativos."},
-  {nome:"Indicadores econômicos",  txt:"PIB, IPCA, Selic, desemprego e como interpretá-los para tomar decisões."}
+  {nome:"Indicadores econômicos",  txt:"PIB, IPCA, Selic, desemprego e como usar cada um deles para tomar decisões."}
 ];
 const projetos = [
   {nome:"Valuation de uma empresa/ação", txt:"Avaliação completa de uma empresa por fluxo de caixa descontado e múltiplos."},
-  {nome:"Cálculo do preço teto",         txt:"Definição do preço máximo a pagar por uma ação a partir de seus fundamentos."},
+  {nome:"Cálculo do preço teto",         txt:"Quanto vale a pena pagar, no máximo, por uma ação, olhando para os seus fundamentos."},
   {nome:"Equity research",               txt:"Relatório de análise de uma empresa, com tese, riscos e recomendação."},
   {nome:"Estruturação de carteira",      txt:"Montagem de uma carteira de investimentos com critérios de alocação e risco."},
-  {nome:"Cases práticos",                txt:"Resolução de problemas reais do mercado, apresentados para a Liga."}
+  {nome:"Cases práticos",                txt:"Problemas reais do mercado, resolvidos e apresentados para toda a Liga."}
 ];
 /* Vídeos das visitas: 3 espaços verticais no formato de Reels (9:16).
    arquivo: "videos/nome.mp4" (vídeo vertical salvo junto com o site)  OU  link: "https://www.instagram.com/reel/..." (abre em nova aba).
@@ -898,40 +1037,29 @@ const eventos = [
   {data:"2027-06-01", nome:"Fim das aulas do 1º semestre", local:"", tipo:"Evento"}
 ];
 
-/* --- Início: Missão, valores e objetivos --- */
-const missao = {
-  intro: "Escreva aqui uma frase curta apresentando esta parte.",
-  texto: "Escreva aqui a missão da Liga em uma ou duas frases."
-};
-const valores = [  /* recomendado: 3 a 5 valores */
-  {nome:"Valor 1", txt:"Descreva o valor em uma frase."},
-  {nome:"Valor 2", txt:"Descreva o valor em uma frase."},
-  {nome:"Valor 3", txt:"Descreva o valor em uma frase."},
-  {nome:"Valor 4", txt:"Descreva o valor em uma frase."}
-];
-const objetivos = [  /* recomendado: 4 a 6 objetivos */
-  {nome:"Objetivo 1", txt:"O que a Liga quer alcançar."},
-  {nome:"Objetivo 2", txt:"O que a Liga quer alcançar."},
-  {nome:"Objetivo 3", txt:"O que a Liga quer alcançar."},
-  {nome:"Objetivo 4", txt:"O que a Liga quer alcançar."}
+/* --- Início: Missão, visão e valores (carrossel). Troque só o "texto" de cada um. --- */
+const mvo = [
+  {titulo:"Missão",  texto:"Conectar os alunos da FACAMP ao mercado financeiro de forma ampla, a partir de aulas teóricas, projetos práticos e conexões de extensão."},
+  {titulo:"Visão",   texto:"Ser uma referência de formação de futuros profissionais do mercado financeiro em Campinas."},
+  {titulo:"Valores", texto:"Vontade, curiosidade e esforço."}
 ];
 
 /* --- Início: Planos para os membros (a jornada do membro, em etapas) --- */
 const planos = {
-  intro: "Na Liga, o membro cresce em três etapas: aprende o básico do mercado, aplica esse conhecimento em projetos técnicos e, com destaque, passa a liderar novos projetos."
+  intro: "Quem entra na Liga cresce em três etapas: primeiro aprende o básico do mercado, depois aplica esse conhecimento em projetos técnicos e, quem se destaca, passa a liderar novos projetos."
 };
 const jornada = [  /* "quando" é o rótulo acima do nome; "itens" são as características da etapa */
   {quando:"Etapa 1", nome:"Ciclo Básico", icone:"fotos/etapa-1.png?v=2", itens:[
-    "Processo básico da Liga Financeira.",
-    "Os membros aprendem o básico do mercado financeiro.",
-    "Fazem uma apresentação e são promovidos a analistas."]},
+    "É a porta de entrada da Liga.",
+    "Você aprende o básico do mercado financeiro.",
+    "No fim, faz uma apresentação e passa a ser analista."]},
   {quando:"Etapa 2", nome:"Analista", icone:"fotos/etapa-2.png", itens:[
-    "Processo intermediário da Liga Financeira.",
-    "Os membros estudam e fazem projetos técnicos sobre finanças.",
-    "Podem fazer parte de um núcleo de estudos."]},
+    "É a etapa intermediária da Liga.",
+    "Você estuda e desenvolve projetos técnicos de finanças.",
+    "Pode entrar em um núcleo de estudos."]},
   {quando:"Etapa 3", nome:"Diretor de Projeto", icone:"fotos/etapa-3.png", itens:[
-    "Os analistas de destaque nos projetos são promovidos a diretores de projeto.",
-    "Lideram novos projetos da Liga."]}
+    "Os analistas que se destacam nos projetos viram diretores de projeto.",
+    "A partir daí, lideram os novos projetos da Liga."]}
 ];
 /* --- Início: galeria de fotos (carrossel). Coloque as fotos em fotos/galeria/ e liste aqui, na ordem. --- */
 const galeria = [  /* legenda é opcional: ex. "Visita à XP Inc. · 27/10/2026" */
@@ -998,13 +1126,13 @@ renderEquipe();
 
 /* O que fazemos */
 $("pilares").innerHTML = pilares.map((p,i) =>
-  `<article class="pilar"><div class="num">${i+1}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><button type="button" data-alvo="${esc(p.alvo)}">Ver mais ↓</button></article>`).join("");
+  `<article class="pilar"><div class="num">${String(i+1).padStart(2,"0")}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><button type="button" data-alvo="${esc(p.alvo)}">Ver mais <span aria-hidden="true">→</span></button></article>`).join("");
 $("pilares").addEventListener("click", e => {
   const b = e.target.closest("button[data-alvo]"); if (b) $(b.dataset.alvo).scrollIntoView({behavior:"smooth"});
 });
-$("aulas").innerHTML = aulas.map(a => `<div class="topico"><b>${esc(a.nome)}</b><p>${esc(a.txt)}</p></div>`).join("");
+$("aulas").innerHTML = aulas.map((a,i) => `<div class="topico"><span class="n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(a.nome)}</b><p>${esc(a.txt)}</p></div></div>`).join("");
 $("projetos").innerHTML = projetos.map((p,i) =>
-  `<article class="proj"><div class="passo">Projeto ${i+1}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p></article>`).join("");
+  `<article class="proj"><div class="n">${String(i+1).padStart(2,"0")}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p></article>`).join("");
 const icoMudo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><line x1="17" y1="9" x2="22" y2="14"/><line x1="22" y1="9" x2="17" y2="14"/></svg>';
 const icoSom = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const icoPlay = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>';
@@ -1145,11 +1273,29 @@ fetch("cotacoes.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).cat
 });
 
 /* Início: missão, valores, objetivos e planos */
-$("missao-intro").textContent = missao.intro;
-$("missao-texto").textContent = missao.texto;
-$("valores").innerHTML = valores.map(v => `<div class="valor"><b>${esc(v.nome)}</b><p>${esc(v.txt)}</p></div>`).join("");
-const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#7CB33B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>';
-$("objetivos").innerHTML = objetivos.map(o => `<li>${check}<div><b>${esc(o.nome)}</b><span>${esc(o.txt)}</span></div></li>`).join("");
+(() => {  /* carrossel de missão, valores e objetivos */
+  const palco = $("mvo-palco"), pontos = $("mvo-pontos");
+  palco.innerHTML = mvo.map((m,i) => `<div class="mvo-slide" role="group" aria-roledescription="slide" aria-label="${i+1} de ${mvo.length}"><h2>${esc(m.titulo)}</h2><p>${esc(m.texto)}</p></div>`).join("");
+  pontos.innerHTML = mvo.map((m,i) => `<button type="button" aria-label="${esc(m.titulo)}"></button>`).join("");
+  const slides = [...palco.children], dots = [...pontos.children];
+  let atual = 0, timer = null;
+  const ir = n => {
+    atual = (n + mvo.length) % mvo.length;
+    slides.forEach((s,i) => { s.classList.toggle("ativo", i === atual); s.setAttribute("aria-hidden", i !== atual); });
+    dots.forEach((d,i) => d.setAttribute("aria-current", i === atual));
+  };
+  const auto = () => { clearInterval(timer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => ir(atual+1), 7000); };
+  $("mvo-ant").onclick = () => { ir(atual-1); auto(); };
+  $("mvo-prox").onclick = () => { ir(atual+1); auto(); };
+  pontos.onclick = e => { const i = dots.indexOf(e.target.closest("button")); if (i >= 0) { ir(i); auto(); } };
+  const sec = $("sec-missao");
+  sec.addEventListener("mouseenter", () => clearInterval(timer)); sec.addEventListener("mouseleave", auto);
+  palco.addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("mvo-ant").click(); if (e.key === "ArrowRight") $("mvo-prox").click(); });
+  let x0 = null;
+  sec.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
+  sec.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) (dx < 0 ? $("mvo-prox") : $("mvo-ant")).click(); x0 = null; });
+  ir(0); auto();
+})();
 $("planos-intro").textContent = planos.intro;
 $("jornada").innerHTML = jornada.map((e,i) =>
   `<li class="etapa"><div class="marco">${e.icone ? `<img src="${esc(e.icone)}" alt="${esc(e.nome)}">` : i+1}</div><div class="quando">${esc(e.quando)}</div><h3>${esc(e.nome)}</h3><ul>${e.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
@@ -1223,10 +1369,37 @@ function mostrarPagina(){
   document.querySelectorAll("[data-page]").forEach(s => s.hidden = s.dataset.page !== atual || (s.id === "cotacoes" && !s.dataset.ok));
   navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + atual));
   document.title = (atual === "inicio" ? "" : navLinks.find(a => a.getAttribute("href") === "#" + atual).textContent + " · ") + "Liga Financeira Facamp";
-  window.scrollTo(0, 0);
+  window.scrollTo({top: 0, behavior: "instant"});
+  document.querySelectorAll(".rv.vis").forEach(el => { if (!el.offsetParent) el.classList.remove("vis"); });
 }
-window.addEventListener("hashchange", mostrarPagina);
+
+/* Movimento: troca de página com fade (View Transitions) e elementos que surgem ao rolar. */
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const trocarPagina = () => (!calmo && document.startViewTransition) ? document.startViewTransition(mostrarPagina) : mostrarPagina();
+const gruposMov = ".pilares,.valores,.objetivos,.jornada,.beneficios,.alta,.diretores,.grid,.projetos,.topicos";
+const obsRv = new IntersectionObserver(ents => ents.forEach(e => { if (e.isIntersecting) e.target.classList.add("vis"); }), {rootMargin: "0px 0px -8% 0px"});
+function prepararMovimento(){
+  if (calmo) return;
+  const alvos = [];
+  document.querySelectorAll(gruposMov).forEach(g => [...g.children].forEach((c, i) => { c.style.setProperty("--d", Math.min(i, 8) * 0.07 + "s"); alvos.push(c); }));
+  document.querySelectorAll(".band:not(.hero):not(.galeria) .wrap > *").forEach(el => { if (!el.querySelector(gruposMov) && !el.matches(gruposMov)) alvos.push(el); });
+  alvos.forEach(el => { if (!el.classList.contains("rv")) { el.classList.add("rv"); obsRv.observe(el); } });
+}
+if (!calmo) {
+  document.documentElement.classList.add("mov");
+  let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(prepararMovimento, 30); }).observe(document.body, {childList: true, subtree: true});
+}
+const topo = document.querySelector("header");
+addEventListener("scroll", () => topo.classList.toggle("rolou", scrollY > 8), {passive: true});
+/* Menu ☰ do celular */
+const menuBtn = $("menu-btn");
+const fecharMenu = () => { topo.classList.remove("aberto"); document.body.classList.remove("menu-aberto"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.setAttribute("aria-label","Abrir menu"); };
+menuBtn.addEventListener("click", () => { const a = !topo.classList.contains("aberto"); topo.classList.toggle("aberto", a); document.body.classList.toggle("menu-aberto", a); menuBtn.setAttribute("aria-expanded", a); menuBtn.setAttribute("aria-label", a ? "Fechar menu" : "Abrir menu"); });
+$("menu").addEventListener("click", e => { if (e.target.closest("a")) fecharMenu(); });
+addEventListener("keydown", e => { if (e.key === "Escape") fecharMenu(); });
+window.addEventListener("hashchange", trocarPagina);
 mostrarPagina();
+prepararMovimento();
 }
 </script>
 </body>

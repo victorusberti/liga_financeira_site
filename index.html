@@ -679,6 +679,37 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
 #sec-planos .etapa.foco{border-top-color:var(--lima);background:light-dark(#ffffffb3,#0c2b2c99);translate:0 -4px}
 #sec-planos .etapa.foco h3{color:light-dark(var(--petroleo),var(--lima))}
 @media(max-width:600px){#sec-planos .etapa{margin:0;padding-inline:0}}
+
+/* v61: ícones desenhados no lugar de 01/02/03 nas três frentes */
+.pilar .ico{width:clamp(64px,6vw,80px);height:clamp(64px,6vw,80px);color:light-dark(var(--petroleo),#e8f1ee)}
+.pilar .ico svg{width:100%;height:100%;overflow:visible}
+.pilar .ico .t{stroke:currentColor;stroke-width:2.4}
+.pilar .ico .l{stroke:var(--lima);stroke-width:3}
+.pilar .ico .f.t{fill:light-dark(#e7f1ec,#1d4f50)}
+.pilar .ico .f.l{fill:var(--lima)}
+.pilar h3{margin-top:18px}
+/* o traço se desenha uma vez quando a frente aparece na tela */
+.mov .pilar .ico path{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s var(--suave) var(--d,0s)}
+.mov .pilar .ico .f{fill-opacity:0;transition:stroke-dashoffset 1.6s var(--suave) var(--d,0s),fill-opacity .6s ease calc(var(--d,0s) + .9s)}
+.mov .pilar.vis .ico path{stroke-dashoffset:0}
+.mov .pilar.vis .ico .f{fill-opacity:1}
+.pilar:hover .ico .l{stroke-width:3.4}
+
+/* v62: ícones no estilo "ladrilho" — quadrado petróleo arredondado com traço lima */
+.pilar .ico{width:48px;height:48px;border-radius:12px;background:light-dark(var(--petroleo),#0c2b2c);color:var(--lima);display:grid;place-items:center;border:1px solid light-dark(transparent,#2a5f61)}
+.pilar .ico svg{width:24px;height:24px}
+.mov .pilar .ico path{stroke-dasharray:none;stroke-dashoffset:0}
+.mov .pilar .ico{scale:.8;opacity:0;transition:scale .6s cubic-bezier(.34,1.56,.64,1) var(--d,0s),opacity .4s var(--d,0s)}
+.mov .pilar.vis .ico{scale:1;opacity:1}
+.pilar h3{margin-top:18px}
+
+/* v63: frentes sem ícone nem número; destaque ao passar o mouse */
+.pilar{border-top-color:var(--regua);transition:border-color .35s var(--suave),opacity .35s var(--suave)}
+.pilar h3{margin-top:0;transition:color .35s var(--suave),translate .45s var(--suave)}
+.pilar::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:0;background:var(--lima);transition:width .5s var(--suave)}
+.pilar:hover::before,.pilar:focus-within::before{width:100%}
+.pilar:hover h3,.pilar:focus-within h3{color:var(--verde-txt);translate:0 -2px}
+@media(hover:hover){.pilares:has(.pilar:hover) .pilar:not(:hover){opacity:.4}}
 </style>
 </head>
 <body>
@@ -1246,7 +1277,7 @@ renderEquipe();
 
 /* O que fazemos */
 $("pilares").innerHTML = pilares.map((p,i) =>
-  `<article class="pilar"><div class="num">${String(i+1).padStart(2,"0")}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><button type="button" data-alvo="${esc(p.alvo)}">Ver mais <span aria-hidden="true">→</span></button></article>`).join("");
+  `<article class="pilar"><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><button type="button" data-alvo="${esc(p.alvo)}">Ver mais <span aria-hidden="true">→</span></button></article>`).join("");
 $("pilares").addEventListener("click", e => {
   const b = e.target.closest("button[data-alvo]"); if (b) $(b.dataset.alvo).scrollIntoView({behavior:"smooth"});
 });

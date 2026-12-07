@@ -710,6 +710,57 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
 .pilar:hover::before,.pilar:focus-within::before{width:100%}
 .pilar:hover h3,.pilar:focus-within h3{color:var(--verde-txt);translate:0 -2px}
 @media(hover:hover){.pilares:has(.pilar:hover) .pilar:not(:hover){opacity:.4}}
+
+/* v64: Nossa Estrutura, organograma em quadrados (último bloco do Início) */
+#sec-estrutura{border-top:4px solid var(--lima)}
+.org{position:relative;margin-top:48px;display:grid;grid-template-columns:120px repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto auto;gap:44px clamp(12px,1.6vw,22px);align-items:center}
+.org-linhas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.org-linhas path{fill:none;stroke:light-dark(var(--petroleo),#cfe2dd);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--suave);transition-delay:calc(.3s + var(--i)*.12s)}
+.org.vis .org-linhas path{stroke-dashoffset:0}
+.org-linhas .org-caminho{stroke:var(--lima);stroke-width:3;stroke-dasharray:8 8;stroke-dashoffset:0;opacity:0;transition:opacity .6s 1.8s}
+.org-linhas .org-seta{stroke:var(--lima);stroke-width:3;stroke-dasharray:none;stroke-dashoffset:0;opacity:0;transition:opacity .6s 1.8s}
+.org.vis .org-linhas .org-caminho,.org.vis .org-linhas .org-seta{opacity:1}
+.org-cx{position:relative;z-index:1;min-height:64px;padding:12px 14px;border-radius:10px;display:grid;place-items:center;text-align:center;border:2px solid var(--petroleo);background:var(--bg);transition:border-color .3s,translate .4s var(--suave),box-shadow .4s var(--suave)}
+.org-cx b{font:600 15px/1.25 Sora,sans-serif;color:light-dark(var(--petroleo),#fff)}
+.org-alta{background:light-dark(var(--petroleo),var(--lima));border-color:light-dark(var(--petroleo),var(--lima))}
+.org-alta b{color:light-dark(#fff,#0c2b2c)}
+.org-diretoria{border-color:light-dark(var(--petroleo),#cfe2dd);background:light-dark(#fff,#113a3b)}
+.org-base{border:2px dashed var(--lima);background:light-dark(#f3f8ee,#0c2b2c)}
+.org-cx:hover{border-color:var(--lima);translate:0 -3px;box-shadow:0 12px 26px #0c2b2c26}
+.org-alta:hover{border-color:light-dark(var(--lima),#fff)}
+/* posições no computador */
+#org-pres{grid-column:3/6;grid-row:1;justify-self:center;width:min(100%,220px)}
+#org-sec{grid-column:2;grid-row:2}
+#org-vice{grid-column:4/6;grid-row:2;justify-self:center;width:min(100%,220px)}
+#org-cb{grid-column:2;grid-row:3}#org-res{grid-column:3;grid-row:3}#org-rv{grid-column:4;grid-row:3}#org-com{grid-column:5;grid-row:3}#org-jur{grid-column:6;grid-row:3}
+#org-mem{grid-column:2;grid-row:4}
+#org-ana{grid-column:4/6;grid-row:4;justify-self:center;width:min(100%,220px)}
+/* rótulos dos níveis, com uma chave à esquerda */
+.org-nivel{grid-column:1;align-self:stretch;display:flex;align-items:center;border-left:3px solid var(--lima);padding-left:14px}
+.org-nivel span{font:700 14px/1.2 Sora,sans-serif;color:var(--verde-txt)}
+.org-n-alta{grid-row:1/3}.org-n-dir{grid-row:3}
+.mov .org-cx,.mov .org-nivel{opacity:0;scale:.92;transition:opacity .6s var(--suave),scale .6s var(--suave),border-color .3s,translate .4s var(--suave),box-shadow .4s var(--suave)}
+.mov .org.vis .org-cx,.mov .org.vis .org-nivel{opacity:1;scale:1}
+.mov .org.vis .org-diretoria,.mov .org.vis .org-n-dir{transition-delay:.25s}
+.mov .org.vis .org-base{transition-delay:.5s}
+@media(max-width:700px){
+  .org{grid-template-columns:1fr 1fr;gap:28px 30px}
+  .org-nivel{grid-column:1/3;border-left:0;border-bottom:2px solid var(--lima);padding:0 0 6px;margin-bottom:-12px}
+  .org-n-alta{grid-row:1}.org-n-dir{grid-row:4}
+  #org-pres{grid-column:1/3;grid-row:2;width:60%}
+  #org-sec{grid-column:1;grid-row:3}#org-vice{grid-column:2;grid-row:3;width:100%}
+  #org-cb{grid-column:1;grid-row:5}#org-res{grid-column:2;grid-row:5}#org-rv{grid-column:2;grid-row:6}#org-com{grid-column:2;grid-row:7}#org-jur{grid-column:2;grid-row:8}
+  #org-mem{grid-column:1;grid-row:9}#org-ana{grid-column:2;grid-row:9;width:100%}
+  .org-cx{min-height:56px;padding:10px}.org-cx b{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.org-linhas path{transition:none}}
+
+/* v65: Processo seletivo, porta de entrada, com seta para Membros */
+.org-entrada{border:2px solid var(--lima);background:light-dark(#e9f3dd,#1f3d1d)}
+#org-ps{grid-column:1;grid-row:4;padding-inline:8px}
+#org-ps b{font-size:14px}
+.mov .org.vis .org-entrada{transition-delay:.5s}
+@media(max-width:700px){#org-ps{grid-column:1;grid-row:10;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -817,6 +868,17 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
     <p class="lead" id="planos-intro"></p>
     <div class="arvore" id="arvore" aria-hidden="true"><svg class="arvore-linhas" id="arvore-linhas"></svg></div>
     <ol class="etapas" id="etapas"></ol>
+  </div>
+</section>
+
+
+<!-- Início, parte 5: Nossa Estrutura (organograma) -->
+<section class="band" data-page="inicio" id="sec-estrutura">
+  <div class="wrap">
+    <div class="tag">Como a Liga se organiza</div>
+    <h2>Nossa Estrutura</h2>
+    <p class="lead" id="estrutura-intro"></p>
+    <div class="org" id="org"><svg class="org-linhas" id="org-linhas" aria-hidden="true"></svg></div>
   </div>
 </section>
 
@@ -1196,6 +1258,21 @@ const mvo = [
 const planos = {
   intro: "Todo mundo começa como trainee. Depois de virar analista, cada membro segue o caminho que mais combina com ele: liderar projetos ou assumir a gestão da Liga."
 };
+/* Nossa Estrutura (Início): textos e caixas do organograma. "nivel" = alta | diretoria | base */
+const estruturaIntro = "A Liga é conduzida pela alta gestão: Presidente, Vice-Presidente e Secretário-Geral. Abaixo dela ficam as cinco diretorias. O Ciclo Básico, ligado ao Secretário-Geral, forma quem acabou de entrar; Research, Renda Variável, Commodities e Agronegócio e Jurídico respondem ao Vice-Presidente e reúnem os analistas.";
+const estruturaCaixas = [
+  {id:"pres", nome:"Presidente", nivel:"alta"},
+  {id:"sec",  nome:"Secretário-Geral", nivel:"alta"},
+  {id:"vice", nome:"Vice-Presidente", nivel:"alta"},
+  {id:"cb",   nome:"Ciclo Básico", nivel:"diretoria"},
+  {id:"res",  nome:"Research", nivel:"diretoria"},
+  {id:"rv",   nome:"Renda Variável", nivel:"diretoria"},
+  {id:"com",  nome:"Commodities e Agronegócio", nivel:"diretoria"},
+  {id:"jur",  nome:"Jurídico", nivel:"diretoria"},
+  {id:"ps",   nome:"Processo seletivo", nivel:"entrada"},
+  {id:"mem",  nome:"Trainee", nivel:"base"},
+  {id:"ana",  nome:"Analistas", nivel:"base"}
+];
 /* Etapas do diagrama, nesta ordem: 1 Trainee → 2 Analista → 3 Líder de projeto / 4 Gestão (as duas últimas saem do Analista). */
 const jornada = [
   {nome:"Trainee", itens:[
@@ -1479,6 +1556,41 @@ $("planos-intro").textContent = planos.intro;
   const foco = i => document.querySelectorAll("#sec-planos [data-i]").forEach(el => el.classList.toggle("foco", el.dataset.i === i));
   $("sec-planos").addEventListener("mouseover", e => { const el = e.target.closest("[data-i]"); foco(el ? el.dataset.i : null); });
   $("sec-planos").addEventListener("mouseleave", () => foco(null));
+  document.fonts && document.fonts.ready.then(desenhar);
+})();
+
+
+(() => {  /* organograma da seção Nossa Estrutura */
+  const org = $("org"), svg = $("org-linhas");
+  $("estrutura-intro").textContent = estruturaIntro;
+  org.insertAdjacentHTML("beforeend",
+    `<div class="org-nivel org-n-alta"><span>Alta gestão</span></div><div class="org-nivel org-n-dir"><span>Diretoria</span></div>` +
+    estruturaCaixas.map(c => `<div class="org-cx org-${c.nivel}" id="org-${c.id}"><b>${esc(c.nome)}</b></div>`).join(""));
+  const R = id => { const o = org.getBoundingClientRect(), r = $("org-" + id).getBoundingClientRect();
+    return {l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, x:r.left-o.left+r.width/2, y:r.top-o.top+r.height/2}; };
+  /* pai embaixo -> filhos em cima, por um "barramento" na altura do meio */
+  const arvore = (pai, filhos) => { const p = R(pai), f = filhos.map(R), ym = (p.b + Math.min(...f.map(c => c.t))) / 2;
+    return [`M${p.x} ${p.b}V${ym}`, ...f.map(c => `M${c.x} ${c.t}V${ym}H${p.x}`)]; };
+  const sobe = (filhos, pai) => { const p = R(pai), f = filhos.map(R), ym = (Math.max(...f.map(c => c.b)) + p.t) / 2;
+    return [`M${p.x} ${p.t}V${ym}`, ...f.map(c => `M${c.x} ${c.b}V${ym}H${p.x}`)]; };
+  const lado = (a, b) => { const A = R(a), B = R(b); return `M${A.r} ${A.y}H${B.l}`; };
+  const desce = (...ids) => ids.slice(1).map((id,i) => { const A = R(ids[i]), B = R(id); return `M${B.x} ${A.b}V${B.t}`; });
+  function desenhar(){
+    const o = org.getBoundingClientRect(); if (!o.width) return;
+    const cel = matchMedia("(max-width:700px)").matches;
+    const d = [...arvore("pres", ["sec","vice"]), lado("sec","vice"), ...arvore("sec", ["cb"]), ...desce("cb","mem")];
+    if (cel) d.push(...desce("vice","res","rv","com","jur","ana"));
+    else d.push(...arvore("vice", ["res","rv","com","jur"]), ...sobe(["res","rv","com","jur"], "ana"));
+    /* setas tracejadas do caminho: Processo seletivo -> Membros -> Analistas */
+    const seta = (de, para) => { const A = R(de), B = R(para);
+      if (A.t > B.b) return `<path class="org-caminho" d="M${B.x} ${A.t}V${B.b + 4}"/><path class="org-seta" d="M${B.x-6} ${B.b+12}L${B.x} ${B.b+3}L${B.x+6} ${B.b+12}"/>`;
+      return `<path class="org-caminho" d="M${A.r} ${A.y}H${B.l - 4}"/><path class="org-seta" d="M${B.l-12} ${B.y-6}L${B.l-3} ${B.y}L${B.l-12} ${B.y+6}"/>`; };
+    svg.setAttribute("viewBox", `0 0 ${o.width} ${o.height}`);
+    svg.innerHTML = d.map((p,i) => `<path d="${p}" pathLength="1" style="--i:${Math.min(i,12)}"/>`).join("") + seta("ps","mem") + seta("mem","ana");
+  }
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { desenhar(); requestAnimationFrame(() => org.classList.add("vis")); } else if (!org.offsetParent) org.classList.remove("vis"); }), {threshold:.25}).observe(org);
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(desenhar, 80); });
+  addEventListener("hashchange", () => { org.classList.remove("vis"); setTimeout(desenhar, 60); });
   document.fonts && document.fonts.ready.then(desenhar);
 })();
 

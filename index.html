@@ -672,6 +672,13 @@ body:has(.contato:not([hidden])){background:var(--petroleo)}
 .cot span{color:#e6f1ee}
 .cot em.up{color:#a6d96b}.cot em.down{color:#ff8a80}.cot em.flat{color:#cfe2dd}
 .cot-hora{color:#cfe2dd}
+
+/* v60: destaque claro da descrição ao passar o mouse no círculo */
+#sec-planos .etapa{transition:opacity .4s var(--suave),border-color .3s,background-color .4s,translate .5s var(--suave);border-radius:0 0 12px 12px;padding:16px 14px 18px;margin:0 -14px}
+#sec-planos .etapas:has(.foco) .etapa:not(.foco){opacity:.35}
+#sec-planos .etapa.foco{border-top-color:var(--lima);background:light-dark(#ffffffb3,#0c2b2c99);translate:0 -4px}
+#sec-planos .etapa.foco h3{color:light-dark(var(--petroleo),var(--lima))}
+@media(max-width:600px){#sec-planos .etapa{margin:0;padding-inline:0}}
 </style>
 </head>
 <body>

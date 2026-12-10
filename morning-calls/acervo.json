@@ -1,12 +1,17 @@
 [
- {
-  "data": "2026-12-07",
-  "manchete": "Governo deve anunciar hoje a PEC da segunda etapa do ajuste fiscal, em semana de Copom, Fed e IPCA",
-  "arquivo": "morning-calls/2026-12-07.pdf"
- },
- {
-  "data": "2026-12-04",
-  "manchete": "Fiscal decepciona, curva abre e IA volta a pesar lá fora; payroll calibra o Fed às vésperas da reunião de 8-9/12",
-  "arquivo": "morning-calls/2026-12-04.pdf"
- }
+  {
+    "data": "2026-12-10",
+    "manchete": "Depois da Super Quarta (Fed sobe, Copom mantém a Selic em 13,75%), mercado olha a inflação americana e o pacote fiscal no Congresso",
+    "arquivo": "morning-calls/2026-12-10.pdf"
+  },
+  {
+    "data": "2026-12-07",
+    "manchete": "Governo deve anunciar hoje a PEC da segunda etapa do ajuste fiscal, em semana de Copom, Fed e IPCA",
+    "arquivo": "morning-calls/2026-12-07.pdf"
+  },
+  {
+    "data": "2026-12-04",
+    "manchete": "Fiscal decepciona, curva abre e IA volta a pesar lá fora; payroll calibra o Fed às vésperas da reunião de 8-9/12",
+    "arquivo": "morning-calls/2026-12-04.pdf"
+  }
 ]

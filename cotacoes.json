@@ -1,35 +1,35 @@
 {
- "atualizado": "2026-12-20T23:34+00:00",
+ "atualizado": "2026-12-21T21:00+00:00",
  "fonte": "Yahoo Finance",
  "itens": [
   {
    "nome": "Dólar",
-   "valor": 5.6522,
-   "var": -0.25,
+   "valor": 5.6501,
+   "var": -0.49,
    "fmt": "brl"
   },
   {
    "nome": "Ibovespa",
-   "valor": 165061.4,
-   "var": 0.02,
+   "valor": 167462.38,
+   "var": 1.45,
    "fmt": "pts"
   },
   {
    "nome": "Nasdaq",
-   "valor": 24888.18,
-   "var": 1.92,
+   "valor": 25002.854,
+   "var": 0.46,
    "fmt": "pts"
   },
   {
    "nome": "NYSE",
-   "valor": 23232.566,
-   "var": 0.89,
+   "valor": 23385.459,
+   "var": 0.66,
    "fmt": "pts"
   },
   {
    "nome": "Bitcoin",
-   "valor": 46267.06,
-   "var": -1.64,
+   "valor": 44621.46,
+   "var": -3.84,
    "fmt": "usd"
   }
  ]

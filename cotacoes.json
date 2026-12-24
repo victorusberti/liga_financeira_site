@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-24T18:39+00:00",
+ "atualizado": "2026-12-24T23:25+00:00",
  "fonte": "Yahoo Finance",
  "itens": [
   {
    "nome": "Dólar",
-   "valor": 5.6474,
-   "var": 0.02,
+   "valor": 5.642,
+   "var": -0.08,
    "fmt": "brl"
   },
   {
@@ -28,8 +28,8 @@
   },
   {
    "nome": "Bitcoin",
-   "valor": 48631.91,
-   "var": 3.47,
+   "valor": 49118.56,
+   "var": 4.51,
    "fmt": "usd"
   }
  ]
